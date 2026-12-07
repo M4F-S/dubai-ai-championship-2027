@@ -1,0 +1,22 @@
+services:
+  dubai-ai-cockpit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dubai-ai-cockpit
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DUBAI_DEPLOY_MODE=hosted_sandbox
+      - TARYAQ_AUDIT_KEY=${TARYAQ_AUDIT_KEY:?Set TARYAQ_AUDIT_KEY in server .env}
+    expose:
+      - "8080"
+    cpus: 1.0
+    mem_limit: 512m
+    networks:
+      - docker_sophia-net
+
+networks:
+  docker_sophia-net:
+    external: true

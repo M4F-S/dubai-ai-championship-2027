@@ -659,7 +659,7 @@ qala_policy_result_t policy_verify_call(
 
     /* 3. F-07 Fix: Hard Financial & State Mutation Gate with NaN / Negative Check */
     bool has_invalid_amount = !isfinite(ctx->amount_aed) || ctx->amount_aed < 0.0;
-    bool exceeds_threshold = has_invalid_amount || (ctx->amount_aed > 50000.0);
+    bool exceeds_threshold = has_invalid_amount || (ctx->amount_aed >= 50000.0);
     bool requires_human_gate = ctx->is_mutating || exceeds_threshold;
 
     if (requires_human_gate) {
@@ -1072,6 +1072,24 @@ int main(void) {
     unlink(test_cite_audit);
     assert(strstr(audit_buf, "\"passage_sha256\":\"11223344556677889900aabbccddeeff11223344556677889900aabbccddeeff\"") != NULL);
     assert(strstr(audit_buf, "\"citation\":\"DESC-ISR-V3.1#Domain 14.1\"") != NULL);
+
+    /* Test 16: Exact AED 50,000.00 Tau-3 Boundary Gate (>= 50000.0) */
+    qala_tool_call_ctx_t boundary_exact_ctx = {
+        .tool_name = "finops/wire_transfer",
+        .target_path = "/workspace/settlements/exact_50k.json",
+        .raw_args_json = NULL,
+        .amount_aed = 50000.0,
+        .is_mutating = false,
+        .required_scope = "finops_transfer",
+        .supplied_code = NULL
+    };
+    qala_policy_result_t r16_exact = policy_verify_call(&boundary_exact_ctx, reboot_slots, 1, 1792600000ULL, NULL);
+    assert(r16_exact.verdict == VERDICT_REVIEW);
+    assert(strcmp(r16_exact.code, "approval_required") == 0);
+
+    boundary_exact_ctx.amount_aed = 49999.99;
+    qala_policy_result_t r16_below = policy_verify_call(&boundary_exact_ctx, reboot_slots, 1, 1792600000ULL, NULL);
+    assert(r16_below.verdict == VERDICT_SAFE);
 
     unlink(test_token_store);
     unlink(init_test_tokens);

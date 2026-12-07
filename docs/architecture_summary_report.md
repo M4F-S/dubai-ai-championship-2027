@@ -3,7 +3,7 @@
 **Organizer:** Dubai Centre for Digital Economy (DCDE) / Dubai Chambers  
 **Deliverable Reference:** Deliverable #4 (Comprehensive Architecture Summary Report)  
 **Target Systems:** TARYAQ (Societal), QALA (Business), NIBRAS EXECUTIVE (Personal)  
-**Lead Clinical Architect:** Mohamed Fathy, BPharm (Licensed Clinical Pharmacist)  
+**Lead Clinical Architect:** Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect  
 **Language:** English Only (Strict Competition Compliance)  
 **Repository Reference:** `dubai-ai-championship-2027` (Tag: `v0.1.0-dubai-init`)
 

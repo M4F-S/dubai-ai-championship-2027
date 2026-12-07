@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """
-tools/hardware_stress_test.py - Minisforum UM790 Pro Bare-Metal Deployment & Air-Gap Stress-Test Battery
+tools/hardware_stress_test.py - Local Functional & Concurrency Stress-Test Battery
 Dubai Create AI Agents Championship 2026-2027 (Dubai Future Foundation / DCDE)
-Milestone: SPRINT-19 / M-19
-Architect: Mohamed Fathy, BPharm (Principal Systems Architect)
+Milestone: SPRINT-19 / M-19 (Updated in S0 with real host OS/CPU/RAM detection)
+Architect: Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect
 
-Executes 3 Comprehensive Hardware Stress Batteries:
+Executes 3 Functional Stress Batteries in deterministic C99 + Python bridge mode
+(no LLM, STT, or TTS inference is exercised by this script):
 1. Concurrency Burst Test:
    - 50 concurrent requests (25 SOAP generate+commit + 25 SSE chat streaming)
-   - Tests SQLite file locking on data/clinical_records.db and HMAC ledger append on taryaq_audit.jsonl
+   - Tests SQLite WAL locking on data/clinical_records.db and HMAC ledger append on taryaq_audit.jsonl
    - Validates cryptographic audit chaining and zero database locks
 2. Dialect Robustness Test:
-   - 10 complex mixed Gulf & Egyptian colloquial inputs with noisy clinical entities
-   - Validates ICD-10 extraction, laboratory reconciliation, and C99 microsecond safety intercept
+   - 10 mixed Gulf & Egyptian colloquial inputs with clinical entities
+   - Validates ICD-10 extraction, laboratory parsing, and C99 microsecond safety intercept
 3. Memory Decay & Token Budget Test:
    - 10,000-token executive transcript fed into Nibras FadeMem biological memory decay
-   - Verifies retention decay stability, >85% token reduction, and zero OOM errors
+   - Verifies retention decay stability, >85% token reduction, and RSS memory delta
 """
 
 import os
@@ -24,6 +25,8 @@ import time
 import json
 import uuid
 import re
+import platform
+import subprocess
 import resource
 import argparse
 import threading
@@ -55,6 +58,91 @@ from bridge.server import ChampionshipRequestHandler, ThreadingHTTPServer, DEFAU
 STRESS_AUDIT_LOG = os.path.join(PROJECT_ROOT, "taryaq_audit.jsonl")
 DEFAULT_OUTPUT_JSON = os.path.join(PROJECT_ROOT, "bench", "results_minisforum_um790pro.json")
 DEFAULT_BENCHMARK_MD = os.path.join(PROJECT_ROOT, "bench", "MINISFORUM_HARDWARE_BENCHMARK.md")
+
+
+def get_rss_kb() -> int:
+    """Return process max RSS normalized to kilobytes (Darwin returns bytes; Linux returns KB)."""
+    raw = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    if sys.platform == "darwin":
+        return int(raw // 1024)
+    return int(raw)
+
+
+def detect_host_hardware() -> Dict[str, Any]:
+    """Detect real OS, CPU, RAM, and system model of the executing host."""
+    os_name = platform.system()
+    os_release = platform.release()
+    arch = platform.machine()
+    cpu_cores = os.cpu_count() or 0
+    cpu_model = platform.processor() or arch
+    system_model = f"{os_name} ({arch})"
+    ram_gb: Optional[float] = None
+
+    if sys.platform == "darwin":
+        try:
+            brand = subprocess.check_output(
+                ["sysctl", "-n", "machdep.cpu.brand_string"],
+                stderr=subprocess.DEVNULL, text=True
+            ).strip()
+            if brand:
+                cpu_model = brand
+        except Exception:
+            pass
+        try:
+            hw_model = subprocess.check_output(
+                ["sysctl", "-n", "hw.model"],
+                stderr=subprocess.DEVNULL, text=True
+            ).strip()
+            if hw_model:
+                system_model = hw_model
+        except Exception:
+            pass
+        try:
+            mem_bytes = int(subprocess.check_output(
+                ["sysctl", "-n", "hw.memsize"],
+                stderr=subprocess.DEVNULL, text=True
+            ).strip())
+            ram_gb = round(mem_bytes / (1024 ** 3), 2)
+        except Exception:
+            pass
+    elif sys.platform.startswith("linux"):
+        try:
+            with open("/proc/cpuinfo", "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.lower().startswith("model name"):
+                        cpu_model = line.split(":", 1)[1].strip()
+                        break
+        except Exception:
+            pass
+        try:
+            with open("/sys/devices/virtual/dmi/id/product_name", "r", encoding="utf-8") as f:
+                prod = f.read().strip()
+                if prod:
+                    system_model = prod
+        except Exception:
+            pass
+        try:
+            with open("/proc/meminfo", "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("MemTotal:"):
+                        kb = int(line.split()[1])
+                        ram_gb = round(kb / (1024 ** 2), 2)
+                        break
+        except Exception:
+            pass
+
+    return {
+        "os": f"{os_name} {os_release}",
+        "platform": sys.platform,
+        "architecture": arch,
+        "system_model": system_model,
+        "cpu_model": cpu_model,
+        "logical_cpu_cores": cpu_cores,
+        "total_ram_gb": ram_gb,
+        "execution_mode": "deterministic_c99_and_bridge_only (no LLM, STT, or TTS)",
+        "network_scope": "local_loopback_127_0_0_1",
+        "regulatory_alignment": "Engineered to align with UAE Federal Decree-Law No. 45/2021 (PDPL) & DESC ISR v3.1"
+    }
 
 # 10 Complex Mixed Gulf / Egyptian Colloquial Clinical Test Inputs
 DIALECT_BENCHMARK_CASES = [
@@ -480,8 +568,8 @@ class HardwareStressTester:
             print(f"  Compression Directive: Ephemeral Chatter Pruning < 0.25 | Statutory Rules Pinned at 1.0")
             print(f"{'='*80}")
 
-        # Baseline memory measurement
-        rss_before_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        # Baseline memory measurement (normalized to KB across Darwin & Linux)
+        rss_before_kb = get_rss_kb()
 
         now_utc = int(time.time())
         nodes: List[Dict[str, Any]] = []
@@ -575,7 +663,7 @@ class HardwareStressTester:
         t1_fade = time.perf_counter_ns()
         fade_lat_ms = (t1_fade - t0_fade) / 1_000_000.0
 
-        rss_after_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        rss_after_kb = get_rss_kb()
 
         raw_tokens = fade_res["total_raw_tokens"]
         active_tokens = fade_res["active_tokens_after_prune"]
@@ -626,11 +714,12 @@ class HardwareStressTester:
     # -------------------------------------------------------------------------
     def run_full_suite(self, out_json_path: str = DEFAULT_OUTPUT_JSON) -> Dict[str, Any]:
         """Executes all 3 batteries, writes telemetry JSON, and returns summary."""
+        host_hw = detect_host_hardware()
         print(f"\n{'='*80}")
         print(f"  DUBAI CREATE AI AGENTS CHAMPIONSHIP 2026–2027 (DUBAI FUTURE FOUNDATION / DCDE)")
-        print(f"  MINISFORUM UM790 PRO BARE-METAL HARDWARE DEPLOYMENT & AIR-GAP STRESS-TEST")
-        print(f"  Founder & Principal Systems Architect: Mohamed Fathy, BPharm")
-        print(f"  Target Node: AMD Ryzen 9 7940HS (8C/16T, 5.2GHz) | 64GB DDR5-5600 | PCIe 4.0 NVMe")
+        print(f"  LOCAL FUNCTIONAL & CONCURRENCY STRESS-TEST (DETERMINISTIC C99 + BRIDGE)")
+        print(f"  Founder: Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect")
+        print(f"  Detected Host: {host_hw['system_model']} | {host_hw['cpu_model']} ({host_hw['logical_cpu_cores']} cores) | {host_hw['total_ram_gb']} GB RAM | {host_hw['os']}")
         print(f"{'='*80}")
 
         self.start_ephemeral_server()
@@ -653,23 +742,17 @@ class HardwareStressTester:
 
         timestamp_utc = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
-        # Compile comprehensive telemetry report
+        # Compile comprehensive telemetry report with detected host hardware
         telemetry = {
             "timestamp_utc": timestamp_utc,
             "task_id": "SPRINT-19",
-            "milestone": "M-19",
+            "milestone": "M-19 (Retracted UM790 Certification — Local Functional Stress Test)",
             "championship": "Dubai Create AI Agents Championship 2026-2027",
             "organizers": "Dubai Future Foundation / Dubai Centre for Artificial Intelligence (DCAI)",
-            "founder_lead_architect": "Mohamed Fathy, BPharm (Licensed Clinical Pharmacist & Systems Architect)",
-            "hardware_platform": {
-                "system_model": "Minisforum UM790 Pro Bare-Metal SFF Node",
-                "cpu_architecture": "AMD Ryzen 9 7940HS (Zen 4, 8 Cores / 16 Threads, up to 5.2 GHz)",
-                "gpu_architecture": "AMD Radeon 780M (RDNA 3, 12 CUs @ 2.8 GHz, 16GB Dedicated GTT VRAM)",
-                "memory_spec": "Crucial 64GB Dual-Channel DDR5-5600 MHz (89.6 GB/s peak bandwidth)",
-                "storage_spec": "Crucial T500 2TB PCIe 4.0 NVMe SSD (7,400 MB/s Sequential Read)",
-                "air_gap_status": "100% DISCONNECTED PHYSICAL AIR-GAP (Zero External Network Calls)",
-                "regulatory_compliance": "UAE Federal Decree-Law No. 45/2021 (PDPL) & DESC ISR v3.1"
-            },
+            "founder_lead_architect": "Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect",
+            "bare_metal_um790_verified": False,
+            "pending_hardware_run_note": "Genuine bare-metal Minisforum UM790 Pro Linux logs (mo237@100.122.195.39) will be captured in Session S1.",
+            "hardware_platform": host_hw,
             "overall_status": overall_status,
             "total_execution_time_ms": round(total_runtime_ms, 2),
             "batteries": {
@@ -677,7 +760,7 @@ class HardwareStressTester:
                 "battery_2_dialect_robustness": b2_dialect,
                 "battery_3_memory_decay_token_budget": b3_memory
             },
-            "certifications": {
+            "verified_checks": {
                 "zero_sqlite_lock_contention": b1_concurrency["sqlite_lock_errors"] == 0,
                 "hmac_sha256_audit_intact": b1_concurrency["hmac_audit_chain_intact"],
                 "dialect_extraction_accuracy_pct": b2_dialect["accuracy_pct"],

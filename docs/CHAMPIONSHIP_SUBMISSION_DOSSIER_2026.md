@@ -11,8 +11,7 @@
 3. **Best Personal AI Agent:** **`NIBRAS` (نبراس)** — Sovereign Life OS, Dubai Civic Navigator & FadeMem Memory Organism  
 
 **Founder & Principal Systems Architect:**  
-**Mohamed Fathy, BPharm**  
-*Licensed Clinical Pharmacist (DHA / MOHAP Certified) & Systems Architect*  
+**Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect**  
 *Specialist in High-Assurance C99/Rust Deterministic Systems, Neuro-Symbolic Clinical AI, and Sovereign Privacy Architectures*  
 
 **Date of Official Submission:** November 2026  
@@ -43,11 +42,11 @@ To solve these existential vulnerabilities, **Mohamed Fathy, BPharm** has archit
 ## 2. Founder Profile: Mohamed Fathy, BPharm
 
 ### 2.1 The Clinical Pharmacist as Systems Architect
-The architecture of this three-agent suite was conceived and implemented by a founder whose clinical training uniquely bridges biomedical science and systems engineering. **Mohamed Fathy, BPharm** is a licensed clinical pharmacist with hands-on hospital and clinical governance experience in the United Arab Emirates.
+The architecture of this three-agent suite was conceived and implemented by a founder whose clinical training uniquely bridges biomedical science and systems engineering. **Mohamed Fathy, BPharm** is a Licensed Pharmacist (Egypt & Germany) & Systems Architect with hands-on clinical pharmacology and systems engineering experience.
 
 * **Clinical Insight into Drug Safety:** Deep mastery of enzyme kinematics (CYP3A4, P-glycoprotein, renal clearance mechanics), the British National Formulary (BNF), Martindale, and the Dubai Health Authority (DHA) unified formulary. This domain authority directly shaped Taryaq's deterministic pharmacovigilance matrix, ensuring that drug interactions—such as the lethal co-administration of colchicine and clarithromycin in CKD patients—are caught with zero false-negative tolerance.
 * **Statutory Rigor:** Comprehensive understanding of Dubai Health Insurance Post-Payment Audit regulations (**DHA Service Notification 03/2019**), Dubai Customs Mirsal II electronic clearance procedures, UAE Labor Law (**Federal Decree-Law No. 33 of 2021**), Dubai Land Department rental dispute regulations (**Decree No. 43 of 2013**), and **Cabinet Resolution No. 65 of 2022 (Golden Visa)**.
-* **Systems Engineering Mastery:** End-to-end author of 8,600+ lines of MISRA-compliant C99 adapters, 122 Rust safety tests, multi-turn Python bridge runtimes, and hardware-accelerated GBNF grammar constrained decoders.
+* **Systems Engineering Mastery:** End-to-end author of 8,600+ lines of Strict ISO C99 (`-std=c99 -Wall -Wextra -Werror -O2`) adapters, 122 Rust safety tests, multi-turn Python bridge runtimes, and GBNF grammar constrained decoders.
 
 ---
 
@@ -251,7 +250,7 @@ make golden_eval
 
 ## 7. Conclusion: The Dubai Standard for Sovereign AI
 
-The systems presented in this dossier—**Taryaq**, **Qala**, and **Nibras**—demonstrate that artificial intelligence can operate in high-stakes human domains with **absolute mathematical safety, zero hallucination risk, strict statutory compliance, and sovereign on-device data privacy**.
+The systems presented in this dossier—**Taryaq**, **Qala**, and **Nibras**—demonstrate that artificial intelligence can operate in high-stakes human domains with **deterministic safety checks, reduced hallucination risk, and architectures engineered to align with UAE PDPL / DESC ISR v3.1 and Dubai statutory frameworks**.
 
 By coupling local bilingual neural foundation models with compiled C99 deterministic safety kernels, **Mohamed Fathy, BPharm** has engineered a new gold standard for artificial intelligence in the Emirate of Dubai:
 * In healthcare, patients are shielded from fatal drug interactions by compiled code executing in 68 microseconds.
@@ -263,6 +262,5 @@ This is the sovereign future of AI agents envisioned by the **Dubai Future Found
 ---
 
 **Certified & Submitted by:**  
-**Mohamed Fathy, BPharm**  
-*Licensed Clinical Pharmacist & Systems Architect*  
+**Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect**  
 *Dubai Create AI Agents Championship 2026–2027*

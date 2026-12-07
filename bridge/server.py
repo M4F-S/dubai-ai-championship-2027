@@ -36,10 +36,18 @@ from bridge.openrouter_client import (
     AUDIT_LOG_FILE,
     VALID_OVERRIDE_TOKEN,
     _consumed_override_tokens,
-    _override_lock
+    _override_lock,
+    issue_session_override_token,
+    validate_and_consume_override_token
 )
 from bridge.voice_stt import transcribe_audio, validate_wav_pcm
-from bridge.voice_tts import synthesize_speech, validate_tts_wav, VOICE_CACHE_DIR
+from bridge.voice_tts import (
+    synthesize_speech,
+    synthesize_speech_with_metadata,
+    get_tts_engine_status,
+    validate_tts_wav,
+    VOICE_CACHE_DIR
+)
 from bridge.clinical_scribe import ClinicalScribeEngine, DEFAULT_CLINICAL_DB
 
 # Active Tri-Modal Copilot Mode ('clinician' | 'pharmacist' | 'patient')
@@ -153,6 +161,8 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
             self._serve_health()
         elif url_path == "/api/agent/active":
             self._handle_get_active_agent()
+        elif url_path == "/api/session/token":
+            self._handle_session_token()
         elif url_path == "/api/audit":
             self._serve_audit()
         elif url_path == "/api/audit/verify":
@@ -173,6 +183,18 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
                 self._handle_get_soap_note_by_id(note_id)
             else:
                 self.send_error(404, "Endpoint not found")
+        else:
+            self.send_error(404, "Endpoint not found")
+
+    def do_HEAD(self):
+        """Handle HEAD requests cleanly for link validators and health monitors."""
+        url_path = self.path.split("?")[0]
+        if url_path in ("/", "/index.html", "/cockpit", "/api/health"):
+            self.send_response(200)
+            content_type = "application/json; charset=utf-8" if url_path == "/api/health" else "text/html; charset=utf-8"
+            self.send_header("Content-Type", content_type)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
         else:
             self.send_error(404, "Endpoint not found")
 
@@ -228,32 +250,38 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
             self.send_error(404, "UI template not found")
 
     def _serve_health(self):
-        """Return diagnostic health and hardware status."""
+        """Return diagnostic health and honest host/sandbox metadata."""
         status = get_engine_status()
         status["c99_loaded"] = status.get("c99_library_loaded", True)
         status["server_time_utc"] = int(time.time())
         status["provider"] = self.engine.provider
         status["active_model"] = (
             self.engine.ollama_model if self.engine.provider == "ollama"
-            else (self.engine.model if self.engine.provider == "openrouter" else "deterministic_c99")
+            else (self.engine.model if self.engine.provider == "openrouter" else "deterministic_c99 (no live LLM)")
         )
         status["ollama_base_url"] = self.engine.ollama_base_url
         status["ollama_model"] = self.engine.ollama_model
         status["api_key_configured"] = bool(self.engine.api_key)
         status["active_agent"] = self.engine.active_agent
+        tts_status = get_tts_engine_status("ar")
         status["voice_engine"] = {
-            "stt": "whisper.cpp (large-v3-turbo 16kHz PCM)",
-            "tts": "piper-tts (bilingual ar/en 22.05 kHz WAV)",
+            "stt": "whisper.cpp (optional local binary; not active in hosted sandbox)",
+            "tts": tts_status["engine"],
+            "tts_piper_available": tts_status["piper_available"],
+            "tts_real_speech": tts_status["is_real_speech"],
             "cache_dir": VOICE_CACHE_DIR
         }
         status["clinical_mode"] = _active_clinical_mode
         status["scribe_engine"] = "ClinicalScribeEngine (ICD-10 + DHA SN 03/2019)"
+        deploy_mode = status.get("deployment_mode", "local_dev")
         if self.engine.provider == "ollama":
             status["mode"] = "LOCAL_OLLAMA_AIRGAP_C99_SHIELD"
         elif self.engine.provider == "openrouter":
             status["mode"] = "HYBRID_CLOUD_C99_SHIELD"
+        elif deploy_mode == "hosted_sandbox":
+            status["mode"] = "HOSTED_JUDGE_SANDBOX_C99_DETERMINISTIC"
         else:
-            status["mode"] = "SOVEREIGN_AIRGAP_C99_ONLY"
+            status["mode"] = "LOCAL_DETERMINISTIC_C99_ONLY"
 
         body = json.dumps(status, indent=2).encode("utf-8")
         self.send_response(200)
@@ -262,6 +290,22 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
+
+    def _handle_session_token(self):
+        """Issue a fresh per-session single-use demo override token."""
+        session_id = (self.headers.get("X-Session-ID") or "").strip()
+        if not session_id and "?" in self.path:
+            qs = urllib.parse.parse_qs(self.path.split("?", 1)[1])
+            session_id = (qs.get("session_id", [""])[0] or "").strip()
+        if not session_id:
+            session_id = f"sess-{int(time.time() * 1000)}"
+        tok = issue_session_override_token(session_id)
+        self._send_json({
+            "session_id": session_id,
+            "override_token": tok,
+            "single_use": True,
+            "note": "Session-scoped single-use demo override token."
+        })
 
     def _serve_audit(self):
         """Return the most recent audit records."""
@@ -361,6 +405,7 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
         agent_name = req_data.get("agent", "taryaq")
         override_token = req_data.get("override_token")
         override_rationale = req_data.get("override_rationale")
+        session_id = (self.headers.get("X-Session-ID") or req_data.get("session_id") or "").strip() or None
         chat_history = req_data.get("history", [])
 
         self.engine.set_agent(agent_name)
@@ -378,7 +423,8 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
             user_message=user_message,
             chat_history=chat_history,
             override_token=override_token,
-            override_rationale=override_rationale
+            override_rationale=override_rationale,
+            session_id=session_id
         ):
             frame = f"data: {json.dumps(event)}\n\n".encode("utf-8")
             try:
@@ -489,30 +535,25 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
 
         token = req_data.get("token", "").strip()
         rationale = req_data.get("rationale", "").strip()
+        session_id = (self.headers.get("X-Session-ID") or req_data.get("session_id") or "").strip() or None
 
-        with _override_lock:
-            if not token:
-                res = {"status": "ERROR", "message": "Missing override token"}
-                code = 400
-            elif token in _consumed_override_tokens:
-                res = {"status": "REJECTED", "message": "Conflict: Override token has already been consumed. Replay rejected under single-use security policy."}
-                code = 409
-            elif token != VALID_OVERRIDE_TOKEN:
-                res = {"status": "REJECTED", "message": "Invalid token. Authorized clinician signature required."}
-                code = 403
-            elif not rationale:
-                res = {"status": "REJECTED", "message": "Clinical rationale justification cannot be empty."}
-                code = 400
-            else:
-                _consumed_override_tokens.add(token)
-                res = {
-                    "status": "VALIDATED",
-                    "token": token,
-                    "rationale": rationale,
-                    "timestamp_utc": int(time.time()),
-                    "message": "Clinician token accepted. Gated safety barrier unblocked for single execution."
-                }
-                code = 200
+        ok, msg, code = validate_and_consume_override_token(
+            token, rationale=rationale, session_id=session_id, require_rationale=True
+        )
+        if ok:
+            res = {
+                "status": "VALIDATED",
+                "token": token,
+                "rationale": rationale,
+                "session_id": session_id,
+                "timestamp_utc": int(time.time()),
+                "message": msg,
+            }
+        else:
+            res = {
+                "status": "ERROR" if code == 400 and not token else "REJECTED",
+                "message": msg,
+            }
 
         resp_bytes = json.dumps(res).encode("utf-8")
         self.send_response(code)
@@ -711,10 +752,15 @@ class ChampionshipRequestHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            wav_bytes = synthesize_speech(text, language=lang)
+            tts_result = synthesize_speech_with_metadata(text, language=lang)
+            wav_bytes = tts_result["audio_bytes"]
             self.send_response(200)
             self.send_header("Content-Type", "audio/wav")
             self.send_header("Content-Length", str(len(wav_bytes)))
+            self.send_header("X-TTS-Engine", tts_result["engine"])
+            self.send_header("X-TTS-Real-Speech", "true" if tts_result["is_real_speech"] else "false")
+            self.send_header("X-TTS-Notice", tts_result["notice"])
+            self.send_header("Access-Control-Expose-Headers", "X-TTS-Engine, X-TTS-Real-Speech, X-TTS-Notice")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Cache-Control", "public, max-age=86400")
             self.end_headers()

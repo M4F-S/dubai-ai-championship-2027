@@ -1,6 +1,7 @@
 # Dubai Create AI Agents Championship 2026–2027
 ### Sovereign Bare-Metal C99 Autonomous Systems Matrix
 
+**Founder & Principal Systems Architect:** Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect  
 **Patronage:** H.H. Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum  
 **Organizer:** Dubai Chamber of Digital Economy (DCDE)  
 **Total Prize Pool:** AED 2,500,000+ ($750,000+ USD) | **Category Grants:** AED 550,000 | **AI Agent of the Year:** AED 1,000,000  
@@ -31,11 +32,10 @@
 
 ## ⚡ Key Architectural Advantages over Python Wrappers
 
-1. **Sub-Millisecond Cold Start (<15MB RAM):** Pure ISO C99 binaries eliminate Python interpreter latency, virtual environment bloat, and fragile package dependencies.
-2. **Deterministic Policy Gatekeeper (`policy_gate.c`):** Solves the Sierra Research $\tau^3$-Banking policy compliance cliff by verifying financial thresholds (>AED 50,000) and requiring single-use cryptographic approval codes before executing mutations.
-3. **100% Sovereign Air-Gapped Inference:** Operates locally over `AF_UNIX` sockets using sovereign open-weight foundation models:
-   * **`Jais 3 7B`** (Inception42 / MBZUAI): Arabic-native bilingual policy reasoning (scoped to 8K context on edge hardware).
-   * **`Laya Multilingual 322M`** (Convai Innovations): Fast System-1 triage layer (~33ms) with calibrated intent and risk scoring.
+1. **Sub-Millisecond Cold Start (<15MB RAM):** Strict ISO C99 (`-std=c99 -Wall -Wextra -Werror -O2`) binaries eliminate Python interpreter latency, virtual environment bloat, and fragile package dependencies.
+2. **Deterministic Policy Gatekeeper (`policy_gate.c`):** Solves the Sierra Research $\tau^3$-Banking policy compliance cliff by verifying financial thresholds ($\ge$ AED 50,000) and requiring single-use cryptographic approval codes before executing mutations.
+3. **100% Sovereign Air-Gapped Inference (Engineered to align with UAE PDPL / DESC ISR v3.1):** Operates locally via Ollama / `llama.cpp` using open-weight foundation models:
+   * **`Qwen 2.5 7B Instruct (Q4_K_M)`**: Standardized bilingual Arabic/English reasoning and structured tool-calling model (per `docs/PRD_CANONICAL_SPEC_2026.md` §2).
 4. **C99 Path Allowlist & Sandbox Security:** In-process deterministic boundary enforcement blocking unauthorized file access (`/confidential/uae_citizens.db`, `.env`) and directory traversal attacks.
 5. **Universal Enterprise Connectivity:** Connects to SAP, Salesforce, ERPNext, or Dubai Customs via the **Stateless Model Context Protocol (`2026-07-28` specification)**.
 
@@ -44,7 +44,7 @@
 ## 🛡️ Implementation Architecture & Taryaq v0 Status
 * **Current Runtime Status:** `v0 — deterministic C99 rule engine; model layer in integration`.
 * **Deterministic Core:** The current compiled binary (`build/taryaq_agent`) executes the bare-metal deterministic rule engine (pharmacovigilance graph, renal cutoffs, single-use cryptographic overrides, and DHA SN 03/2019 billing delay penalties) in < 3 ms with zero dependencies. It does not run neural inference in-process.
-* **Model Layer Integration:** Foundation bilingual reasoning (Jais 3 7B) and non-autoregressive triage (Laya 322M) are coupled via our IPC harness (`adapters/laya_triage_adapter.py`, `bench/taryaq_tool_call.gbnf`) with GBNF grammar constraints.
+* **Model Layer Integration:** Local bilingual reasoning (`Qwen 2.5 7B Instruct Q4_K_M`) is coupled via Ollama/local bridge runtimes and GBNF grammar constraints (`bench/taryaq_tool_call.gbnf`), preserving deterministic C99 safety invariants independent of neural output.
 
 ---
 

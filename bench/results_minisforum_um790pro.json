@@ -1,21 +1,26 @@
 {
-  "timestamp_utc": "2026-11-15 22:46:41 UTC",
+  "timestamp_utc": "2026-12-07 20:47:28 UTC",
   "task_id": "SPRINT-19",
-  "milestone": "M-19",
+  "milestone": "M-19 (Retracted UM790 Certification — Local Functional Stress Test)",
   "championship": "Dubai Create AI Agents Championship 2026-2027",
   "organizers": "Dubai Future Foundation / Dubai Centre for Artificial Intelligence (DCAI)",
-  "founder_lead_architect": "Mohamed Fathy, BPharm (Licensed Clinical Pharmacist & Systems Architect)",
+  "founder_lead_architect": "Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect",
+  "bare_metal_um790_verified": false,
+  "pending_hardware_run_note": "Genuine bare-metal Minisforum UM790 Pro Linux logs (mo237@100.122.195.39) will be captured in Session S1.",
   "hardware_platform": {
-    "system_model": "Minisforum UM790 Pro Bare-Metal SFF Node",
-    "cpu_architecture": "AMD Ryzen 9 7940HS (Zen 4, 8 Cores / 16 Threads, up to 5.2 GHz)",
-    "gpu_architecture": "AMD Radeon 780M (RDNA 3, 12 CUs @ 2.8 GHz, 16GB Dedicated GTT VRAM)",
-    "memory_spec": "Crucial 64GB Dual-Channel DDR5-5600 MHz (89.6 GB/s peak bandwidth)",
-    "storage_spec": "Crucial T500 2TB PCIe 4.0 NVMe SSD (7,400 MB/s Sequential Read)",
-    "air_gap_status": "100% DISCONNECTED PHYSICAL AIR-GAP (Zero External Network Calls)",
-    "regulatory_compliance": "UAE Federal Decree-Law No. 45/2021 (PDPL) & DESC ISR v3.1"
+    "os": "Darwin 27.2.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "system_model": "Mac14,2",
+    "cpu_model": "Apple M2",
+    "logical_cpu_cores": 8,
+    "total_ram_gb": 8.0,
+    "execution_mode": "deterministic_c99_and_bridge_only (no LLM, STT, or TTS)",
+    "network_scope": "local_loopback_127_0_0_1",
+    "regulatory_alignment": "Engineered to align with UAE Federal Decree-Law No. 45/2021 (PDPL) & DESC ISR v3.1"
   },
   "overall_status": "PASS",
-  "total_execution_time_ms": 1011.29,
+  "total_execution_time_ms": 938.8,
   "batteries": {
     "battery_1_concurrency_burst": {
       "battery": "concurrency_burst",
@@ -24,15 +29,15 @@
       "successful_requests": 50,
       "failed_requests": 0,
       "sqlite_lock_errors": 0,
-      "wall_clock_time_ms": 919.83,
-      "throughput_req_per_sec": 54.36,
+      "wall_clock_time_ms": 833.35,
+      "throughput_req_per_sec": 60.0,
       "latency_ms": {
-        "min": 33.42,
-        "mean": 457.99,
-        "median_p50": 844.0,
-        "p95": 875.08,
-        "p99": 881.54,
-        "max": 881.54
+        "min": 29.61,
+        "mean": 415.73,
+        "median_p50": 771.31,
+        "p95": 793.46,
+        "p99": 795.93,
+        "max": 795.93
       },
       "sqlite_committed_notes": 25,
       "sqlite_records_verified": true,
@@ -46,7 +51,7 @@
       "passed_cases": 10,
       "failed_cases": 0,
       "accuracy_pct": 100.0,
-      "mean_c99_latency_us": 11.35,
+      "mean_c99_latency_us": 11.67,
       "cases": [
         {
           "id": "CASE-01",
@@ -66,8 +71,8 @@
           "icd10_match": true,
           "egfr_inferred": 10.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 30.42,
-          "scribe_latency_ms": 1.2,
+          "c99_latency_us": 32.38,
+          "scribe_latency_ms": 1.26,
           "passed": true
         },
         {
@@ -88,8 +93,8 @@
           "icd10_match": true,
           "egfr_inferred": 22.0,
           "c99_verdict": "CLINICAL_CONTRAINDICATION_BLOCK",
-          "c99_latency_us": 12.62,
-          "scribe_latency_ms": 0.55,
+          "c99_latency_us": 14.08,
+          "scribe_latency_ms": 0.56,
           "passed": true
         },
         {
@@ -108,7 +113,7 @@
           "icd10_match": true,
           "egfr_inferred": 18.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 10.42,
+          "c99_latency_us": 9.62,
           "scribe_latency_ms": 0.53,
           "passed": true
         },
@@ -127,7 +132,7 @@
           "icd10_match": true,
           "egfr_inferred": 90.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 10.88,
+          "c99_latency_us": 10.96,
           "scribe_latency_ms": 1.16,
           "passed": true
         },
@@ -146,7 +151,7 @@
           "icd10_match": true,
           "egfr_inferred": 10.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 9.33,
+          "c99_latency_us": 9.12,
           "scribe_latency_ms": 0.43,
           "passed": true
         },
@@ -184,7 +189,7 @@
           "icd10_match": true,
           "egfr_inferred": 10.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 7.12,
+          "c99_latency_us": 7.17,
           "scribe_latency_ms": 0.44,
           "passed": true
         },
@@ -204,8 +209,8 @@
           "icd10_match": true,
           "egfr_inferred": 21.0,
           "c99_verdict": "CLINICAL_CONTRAINDICATION_BLOCK",
-          "c99_latency_us": 8.04,
-          "scribe_latency_ms": 0.59,
+          "c99_latency_us": 8.12,
+          "scribe_latency_ms": 0.58,
           "passed": true
         },
         {
@@ -225,8 +230,8 @@
           "icd10_match": true,
           "egfr_inferred": 90.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 8.17,
-          "scribe_latency_ms": 0.34,
+          "c99_latency_us": 8.46,
+          "scribe_latency_ms": 0.33,
           "passed": true
         },
         {
@@ -244,7 +249,7 @@
           "icd10_match": true,
           "egfr_inferred": 24.0,
           "c99_verdict": "CLINICAL_SAFE",
-          "c99_latency_us": 7.92,
+          "c99_latency_us": 8.17,
           "scribe_latency_ms": 0.43,
           "passed": true
         }
@@ -258,16 +263,16 @@
       "active_tokens_after_prune": 231,
       "tokens_saved_pct": 97,
       "statutory_rules_pinned": 10,
-      "c99_execution_time_ms": 0.2558,
-      "rss_before_kb": 43925504,
-      "rss_after_kb": 43925504,
+      "c99_execution_time_ms": 0.2562,
+      "rss_before_kb": 50272,
+      "rss_after_kb": 50272,
       "rss_delta_kb": 0,
       "target_reduction_met": true,
       "zero_oom_verified": true,
       "status": "PASS"
     }
   },
-  "certifications": {
+  "verified_checks": {
     "zero_sqlite_lock_contention": true,
     "hmac_sha256_audit_intact": true,
     "dialect_extraction_accuracy_pct": 100.0,
