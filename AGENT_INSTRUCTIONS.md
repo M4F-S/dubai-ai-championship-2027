@@ -1,51 +1,19 @@
-# Agent Instructions & Collaboration Protocol
-**Target Readers:** All Collaborating Agents (`Hermes`, `Belya`, `Almaz`, external LLMs) and Human Engineers  
-**Workspace:** `dubai-ai-championship-2027`  
-**Standard:** Strict Systems Engineering Discipline  
+# AGENT INSTRUCTIONS — DUBAI MASTER CONTROL PLANE (`/Desktop/Dubai`)
 
----
+**Role:** Master Orchestrator, Integration Test Harness, Next.js Static PWA & Adversarial Review Gate  
+**Founder & Lead Systems Architect:** Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect
 
-## 1. Onboarding & First Actions
+## Mandatory Reading Order (Zero Drift)
+Before writing any code or documentation in this repository, read ONLY these four living documents in order:
+1. [`docs/01_PRD.md`](docs/01_PRD.md) — Frozen Product Requirements & Ratified ADRs (`ADR-001`..`ADR-003`)
+2. [`docs/02_ARCHITECTURE_AND_CONTRACT.md`](docs/02_ARCHITECTURE_AND_CONTRACT.md) — Frozen `v1.0` JSON/HTTP/C99/WASM Contract
+3. [`docs/03_ROADMAP.md`](docs/03_ROADMAP.md) — Weekly Milestones to 31 January 2027
+4. [`docs/04_TODO.md`](docs/04_TODO.md) — Active Strict To-Do List
 
-Whenever you begin a session in this repository:
-1. **Read `PROJECT_RULES_AND_CRITERIA.md`:** Review all statutory constraints (DESC ISR v3.1, Law No. 2 of 2019, anti-leakage rules).
-2. **Inspect `PROJECT_STATE_AND_ROADMAP.md`:** Check the **Active Workstream Claim & Lock Register** to see what tasks are currently in progress.
-3. **Verify Local Build Health:** Always run `make test` first. If any test fails, resolve the blocker before writing new code.
+**Never read or cite files inside `docs/archive/` for implementation.**
 
----
-
-## 2. Anti-Collision Workstream Claim Protocol
-
-> [!CAUTION]  
-> Never start implementing a task without claiming it first in `PROJECT_STATE_AND_ROADMAP.md`.
-
-Before writing any new feature or modifying any file:
-1. Open `PROJECT_STATE_AND_ROADMAP.md`.
-2. Find the relevant Workstream ID (or create a new one if not listed).
-3. Set **Lock Status** to `🔒 LOCKED`, record your **Agent / Owner Name**, and list the **Affected Files**.
-4. Once your work is implemented, tested with `make test`, and committed, update the status to `✅ COMPLETED`.
-
----
-
-## 3. Rules of Engagement (Mandatory)
-
-1. **Read-Only on Canonical Specs by Default:** Do not overwrite or mutate files in `Dubai_AI_Championship_2027/00` through `08` without explicit operator confirmation from Mohamed.
-2. **Append-Only Reviews in `Dubai_AI_Championship_2027/reviews/`:** All architectural critiques, red-team teardowns, and benchmark logs must be written as standalone files matching the naming convention:
-   ```
-   Dubai_AI_Championship_2027/reviews/REVIEW_<AGENT_NAME>_<YYYYMMDD_HHMM>.md
-   ```
-3. **Never Fabricate, Extrapolate, or Guess a Metric:** If a benchmark run, token count, or latency measurement has not been physically measured by running code on this machine, mark it as `⏳ PENDING_EXECUTION` or `🟠 UNVERIFIED_IN_PROD`.
-4. **Zero Cloud Exfiltration:** All agent communication must assume an air-gapped environment. Never echo API secrets, Telegram bot tokens, or private customer records.
-5. **Strict C99 Standards:** All new C code must compile cleanly with `-std=c99 -Wall -Wextra -Werror -O2`.
-6. **Mandatory Subagent Delegation for Context Hygiene:** Whenever conducting codebase searches, documentation audits, deep research, or running multi-step diagnostics, you MUST spawn isolated subagents. Never dump raw grep outputs, directory scans, or multi-page tool outputs into the primary agent context. The main context is reserved for high-level reasoning and synthesis. Subagents must return distilled, actionable findings and terminate within bounded turns.
-7. **Build-First Media Freeze:** Do not edit, rewrite, or update pitch decks (`docs/pitch_decks/`), the demonstration video script (`docs/video_script.md`), or marketing collateral during Phase 2. All media production is deferred to Phase 3 (Post-Build) when working software, physical benchmarks, and real telemetry are finalized.
-
----
-
-## 4. Verification & Testing Checklist Before Pushing
-
-Before pushing any commit to `origin main`:
-- [ ] Run `make clean && make test`. All 3 adapter binaries must exit with code 0.
-- [ ] Run `git status` to ensure no temporary test binaries or dirty files are left in the tree.
-- [ ] Update `PROJECT_STATE_AND_ROADMAP.md` release lock.
-- [ ] Include an annotated git tag if a new release milestone is reached.
+## Non-Negotiable Operating Rules
+1. **1 Session = 1 Checklist ID (`TODO-X.Y`) = 1 Clean PR.** Never push directly to `main`.
+2. **Workspace Isolation:** Do not edit internal domain logic of `taryaq-agent`, `qala-agent`, or `nibras-agent` from inside `Dubai`; those repositories own their domain SQLite datasets, Rust runtimes, and C99/WASM evaluators (`ADR-001`).
+3. **Rule 1 Provenance:** Zero mock models, zero synthetic accuracy claims, zero unmeasured numbers. Every metric must trace to a raw log in `bench/raw/`.
+4. **Verification Gate:** Every PR must pass `make clean && make test` cleanly (Strict ISO C99 `-std=c99 -Wall -Wextra -Werror -O2`).
