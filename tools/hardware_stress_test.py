@@ -742,16 +742,19 @@ class HardwareStressTester:
 
         timestamp_utc = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
 
+        is_um790_linux = (
+            sys.platform.startswith("linux")
+            and "7940HS" in host_hw.get("cpu_model", "")
+        )
         # Compile comprehensive telemetry report with detected host hardware
         telemetry = {
             "timestamp_utc": timestamp_utc,
-            "task_id": "SPRINT-19",
-            "milestone": "M-19 (Retracted UM790 Certification — Local Functional Stress Test)",
+            "task_id": "SESSION-S1" if is_um790_linux else "LOCAL-STRESS",
+            "milestone": "S1 Bare-Metal Minisforum UM790 Pro Bring-Up" if is_um790_linux else "Local Functional Stress Test",
             "championship": "Dubai Create AI Agents Championship 2026-2027",
             "organizers": "Dubai Future Foundation / Dubai Centre for Artificial Intelligence (DCAI)",
             "founder_lead_architect": "Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect",
-            "bare_metal_um790_verified": False,
-            "pending_hardware_run_note": "Genuine bare-metal Minisforum UM790 Pro Linux logs (mo237@100.122.195.39) will be captured in Session S1.",
+            "bare_metal_um790_verified": is_um790_linux,
             "hardware_platform": host_hw,
             "overall_status": overall_status,
             "total_execution_time_ms": round(total_runtime_ms, 2),

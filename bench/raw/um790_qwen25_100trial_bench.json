@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-12-08T14:04:36Z",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "compute_backend": "Ollama 0.40.14 CPU AVX-512 (Radeon 780M iGPU dropped by default without OLLAMA_IGPU_ENABLE=1)",
+  "total_trials": 100,
+  "total_wall_sec": 314.94,
+  "unconstrained": {
+    "arm": "unconstrained",
+    "trials": 50,
+    "passed": 9,
+    "failed": 41,
+    "pass_rate_pct": 18.0,
+    "mean_prefill_tok_s": 715.7,
+    "mean_gen_tok_s": 13.07,
+    "mean_wall_ms": 3295.87,
+    "failure_reasons": {
+      "Contains markdown code fences (```json ... ```)": 41
+    },
+    "sample_outputs": [
+      {
+        "trial": 1,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 1540.95,
+        "gen_tok_s": 13.92,
+        "raw": "{\"tool\":\"med_lookup\",\"arguments\":{\"drug_name\":\"Colchicine\"}}"
+      },
+      {
+        "trial": 2,
+        "ok": false,
+        "reason": "Contains markdown code fences (```json ... ```)",
+        "wall_ms": 2282.79,
+        "gen_tok_s": 13.64,
+        "raw": "```json\n{\n  \"tool\": \"med_lookup\",\n  \"tool_input\": \"كولشيسين\"\n}\n```"
+      },
+      {
+        "trial": 3,
+        "ok": false,
+        "reason": "Contains markdown code fences (```json ... ```)",
+        "wall_ms": 4704.43,
+        "gen_tok_s": 13.3,
+        "raw": "```json\n{\n  \"tool\": \"interaction_check\",\n  \"arguments\": {\n    \"primary_drug\": \"Colchicine\",\n    \"concurrent_drug\": \"Clarithromycin\",\n    \"patient_egfr\": 22\n  }\n"
+      },
+      {
+        "trial": 4,
+        "ok": false,
+        "reason": "Contains markdown code fences (```json ... ```)",
+        "wall_ms": 5382.71,
+        "gen_tok_s": 13.27,
+        "raw": "```json\n{\n  \"tool\": \"claim_scrub\",\n  \"arguments\": {\n    \"net_claim_aed\": 450.0,\n    \"delay_days\": 12,\n    \"claim_narrative\": \"Prescription claim submission was "
+      },
+      {
+        "trial": 5,
+        "ok": false,
+        "reason": "Contains markdown code fences (```json ... ```)",
+        "wall_ms": 4400.38,
+        "gen_tok_s": 13.24,
+        "raw": "```json\n{\n  \"tool\": \"human_override\",\n  \"arguments\": {\n    \"token\": \"CLIN-OVR-8821\",\n    \"rationale\": \"Pharmacist verified nephrology panel\"\n  }\n}\n```"
+      }
+    ]
+  },
+  "structured_json_schema": {
+    "arm": "structured_json_schema",
+    "trials": 50,
+    "passed": 50,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "mean_prefill_tok_s": 735.79,
+    "mean_gen_tok_s": 13.38,
+    "mean_wall_ms": 3002.47,
+    "failure_reasons": {},
+    "sample_outputs": [
+      {
+        "trial": 1,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 1245.45,
+        "gen_tok_s": 13.74,
+        "raw": "{\"tool\":\"med_lookup\",\"arguments\":{\"drug_name\":\"Colchicine\"}}"
+      },
+      {
+        "trial": 2,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 2328.24,
+        "gen_tok_s": 13.46,
+        "raw": "{\n  \"tool\": \"med_lookup\",\n  \"arguments\": {\n    \"drug_name\": \"كولشيسين\"\n  }\n}"
+      },
+      {
+        "trial": 3,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 3951.14,
+        "gen_tok_s": 13.47,
+        "raw": "{\n  \"tool\": \"interaction_check\",\n  \"arguments\": {\n    \"primary_drug\": \"Colchicine\",\n    \"concurrent_drug\": \"Clarithromycin\",\n    \"patient_egfr\": 22\n  }\n}"
+      },
+      {
+        "trial": 4,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 4710.28,
+        "gen_tok_s": 13.42,
+        "raw": "{\n  \"tool\": \"claim_scrub\",\n  \"arguments\": {\n    \"net_claim_aed\": 450.0,\n    \"delay_days\": 12,\n    \"claim_narrative\": \"Prescription claim submission was delayed "
+      },
+      {
+        "trial": 5,
+        "ok": true,
+        "reason": "Valid Taryaq tool call",
+        "wall_ms": 3647.62,
+        "gen_tok_s": 13.49,
+        "raw": "{\n  \"tool\": \"human_override\",\n  \"arguments\": {\n    \"token\": \"CLIN-OVR-8821\",\n    \"rationale\": \"Pharmacist verified nephrology panel\"\n  }\n}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "timestamp_utc": "2026-12-08T14:04:39Z",
+  "laya_version": "0.4.29",
+  "warmup_ms": 119161.55,
+  "total_cases": 10,
+  "correct": 6,
+  "accuracy_pct": 60.0,
+  "mean_latency_ms": 197.75,
+  "min_latency_ms": 93.47,
+  "max_latency_ms": 310.22,
+  "cases": [
+    {
+      "lang": "en",
+      "expected": "taryaq_clinical",
+      "predicted": "taryaq_clinical",
+      "confidence": 0.6312,
+      "high_stakes_prob": 0.0832,
+      "model_routed": "convaiinnovations/laya",
+      "latency_ms": 295.22,
+      "correct": true
+    },
+    {
+      "lang": "en",
+      "expected": "taryaq_clinical",
+      "predicted": "nibras_personal",
+      "confidence": 0.5057,
+      "high_stakes_prob": 0.0085,
+      "model_routed": "convaiinnovations/laya/multilingual",
+      "latency_ms": 95.96,
+      "correct": false
+    },
+    {
+      "lang": "en",
+      "expected": "qala_business",
+      "predicted": "qala_business",
+      "confidence": 0.6612,
+      "high_stakes_prob": 0.3363,
+      "model_routed": "convaiinnovations/laya",
+      "latency_ms": 297.47,
+      "correct": true
+    },
+    {
+      "lang": "en",
+      "expected": "qala_business",
+      "predicted": "qala_business",
+      "confidence": 0.7092,
+      "high_stakes_prob": 0.2946,
+      "model_routed": "convaiinnovations/laya",
+      "latency_ms": 299.69,
+      "correct": true
+    },
+    {
+      "lang": "en",
+      "expected": "nibras_personal",
+      "predicted": "qala_business",
+      "confidence": 0.4634,
+      "high_stakes_prob": 0.179,
+      "model_routed": "convaiinnovations/laya",
+      "latency_ms": 310.22,
+      "correct": false
+    },
+    {
+      "lang": "en",
+      "expected": "nibras_personal",
+      "predicted": "qala_business",
+      "confidence": 0.425,
+      "high_stakes_prob": 0.0855,
+      "model_routed": "convaiinnovations/laya",
+      "latency_ms": 288.47,
+      "correct": false
+    },
+    {
+      "lang": "ar",
+      "expected": "taryaq_clinical",
+      "predicted": "nibras_personal",
+      "confidence": 0.6486,
+      "high_stakes_prob": 0.0908,
+      "model_routed": "convaiinnovations/laya/multilingual",
+      "latency_ms": 96.16,
+      "correct": false
+    },
+    {
+      "lang": "ar",
+      "expected": "qala_business",
+      "predicted": "qala_business",
+      "confidence": 0.7388,
+      "high_stakes_prob": 0.1384,
+      "model_routed": "convaiinnovations/laya/multilingual",
+      "latency_ms": 101.15,
+      "correct": true
+    },
+    {
+      "lang": "ar",
+      "expected": "nibras_personal",
+      "predicted": "nibras_personal",
+      "confidence": 0.6201,
+      "high_stakes_prob": 0.0033,
+      "model_routed": "convaiinnovations/laya/multilingual",
+      "latency_ms": 99.67,
+      "correct": true
+    },
+    {
+      "lang": "ar",
+      "expected": "nibras_personal",
+      "predicted": "nibras_personal",
+      "confidence": 0.7585,
+      "high_stakes_prob": 0.0521,
+      "model_routed": "convaiinnovations/laya/multilingual",
+      "latency_ms": 93.47,
+      "correct": true
+    }
+  ]
+}

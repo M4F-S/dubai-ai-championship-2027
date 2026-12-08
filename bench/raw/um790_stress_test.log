@@ -1,0 +1,118 @@
+127.0.0.1 - - [08/Dec/2026 14:06:39] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:39] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:40] "GET /api/audit/verify HTTP/1.1" 200 -
+
+================================================================================
+  DUBAI CREATE AI AGENTS CHAMPIONSHIP 2026–2027 (DUBAI FUTURE FOUNDATION / DCDE)
+  LOCAL FUNCTIONAL & CONCURRENCY STRESS-TEST (DETERMINISTIC C99 + BRIDGE)
+  Founder: Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect
+  Detected Host: Venus series | AMD Ryzen 9 7940HS w/ Radeon 780M Graphics (16 cores) | 15.4 GB RAM | Linux 6.8.0-151-generic
+================================================================================
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[*] Ephemeral Stress Server bound to http://127.0.0.1:8877
+
+================================================================================
+▶ BATTERY 1: CONCURRENCY BURST STRESS-TEST (50 CONCURRENT REQUESTS)
+  Target Endpoints: /api/clinical/soap/generate (with commit) & /api/chat (SSE)
+  Concurrency Target: 50 workers | SQLite DB: /home/mo237/championship/master/data/clinical_records.db
+================================================================================
+  [RESULT] Status:                  PASS
+  [RESULT] Total Requests:          50
+  [RESULT] Successful:              50 / 50 (100.0%)
+  [RESULT] SQLite Lock Contention:  0 errors (Zero Lock Protocol)
+  [RESULT] Wall Clock Time:         691.82 ms
+  [RESULT] Throughput:              72.27 req/s
+  [RESULT] Latency (Min/P50/P95):   29.05 / 634.16 / 649.22 ms
+  [RESULT] HMAC Audit Chain Intact: True (50 records verified)
+
+================================================================================
+▶ BATTERY 2: DIALECT ROBUSTNESS & CLINICAL RECONCILIATION TEST (10 CASES)
+  Idioms: Egyptian Vernacular (Masri), Gulf / Emirati Colloquial, Multimorbid Noise
+================================================================================
+  [✓ PASS] CASE-01 (Egyptian Vernacular (Masri)): ICD-10: ['M10.9', 'N18.4', 'E11.9', 'T88.7XXA'] | C99 Verdict: CLINICAL_SAFE (25.5 µs)
+  [✓ PASS] CASE-02 (Mixed Egyptian / Clinical): ICD-10: ['M10.9', 'N18.4', 'I10', 'T88.7XXA'] | C99 Verdict: CLINICAL_CONTRAINDICATION_BLOCK (10.4 µs)
+  [✓ PASS] CASE-03 (Egyptian Vernacular (Severe Renal)): ICD-10: ['M10.9', 'N18.4', 'T88.7XXA'] | C99 Verdict: CLINICAL_SAFE (7.7 µs)
+  [✓ PASS] CASE-04 (Egyptian Colloquial (Respiratory + Metabolic)): ICD-10: ['J06.9', 'E11.9'] | C99 Verdict: CLINICAL_SAFE (9.7 µs)
+  [✓ PASS] CASE-05 (Emirati / Gulf Dialect (Dialysis + Acute Gout)): ICD-10: ['M10.9', 'N18.4'] | C99 Verdict: CLINICAL_SAFE (8.1 µs)
+  [✓ PASS] CASE-06 (Gulf Colloquial (Severe HTN + Respiratory)): ICD-10: ['J06.9', 'I10'] | C99 Verdict: CLINICAL_SAFE (8.1 µs)
+  [✓ PASS] CASE-07 (Egyptian Vernacular (Colchicine Toxicity Red Flag)): ICD-10: ['N18.4', 'T88.7XXA'] | C99 Verdict: CLINICAL_SAFE (6.8 µs)
+  [✓ PASS] CASE-08 (Geriatric Egyptian / Lab Explicit): ICD-10: ['M10.9', 'N18.4', 'T88.7XXA'] | C99 Verdict: CLINICAL_CONTRAINDICATION_BLOCK (7.5 µs)
+  [✓ PASS] CASE-09 (Mixed Gulf / Egyptian Multisystem): ICD-10: ['M10.9', 'I10', 'E11.9'] | C99 Verdict: CLINICAL_SAFE (7.3 µs)
+  [✓ PASS] CASE-10 (Pure Gulf / Emirati Dialect): ICD-10: ['M10.9', 'N18.4'] | C99 Verdict: CLINICAL_SAFE (6.9 µs)
+  [RESULT] Dialect Accuracy:        100.0% (10/10)
+  [RESULT] Mean C99 Safety Latency: 9.8 µs (< 50 µs target)
+
+================================================================================
+▶ BATTERY 3: MEMORY DECAY & TOKEN BUDGET STRESS-TEST (10,000 TOKENS)
+  Target Engine: Nibras FadeMem Biological Decay (C99 Native Kernel)
+  Compression Directive: Ephemeral Chatter Pruning < 0.25 | Statutory Rules Pinned at 1.0
+================================================================================
+  [RESULT] Status:                  PASS
+  [RESULT] Raw Ingested Tokens:     10,055 tokens (89 nodes)
+  [RESULT] Active Context After:    231 tokens
+  [RESULT] Token Reduction Saved:   97% (Statutory Target: >85%)
+  [RESULT] Distilled Rules Pinned:  10 permanent directives preserved
+  [RESULT] C99 Decay Latency:       0.1683 ms (< 2.0 ms)
+  [RESULT] Peak Memory Delta:       +0 KB (Zero OOM)
+[*] Ephemeral Stress Server shut down cleanly.
+
+================================================================================
+  CHAMPIONSHIP SPRINT-19 HARDWARE CERTIFICATION SUMMARY
+================================================================================
+  Overall Status:            PASS
+  Total Runtime:             732.79 ms
+  Battery 1 (50 Concurrency): PASS (72.27 req/s, 0 lock contention)
+  Battery 2 (10 Dialect):    PASS (100.0% accuracy, 9.8 µs C99)
+  Battery 3 (FadeMem 10K):   PASS (97% tokens saved, 0.1683 ms)
+  Wrote Telemetry JSON:      /home/mo237/championship/master/bench/results_minisforum_um790pro.json
+================================================================================
+

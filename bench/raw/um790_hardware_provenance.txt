@@ -1,0 +1,277 @@
+=== TIMESTAMP_UTC ===
+2026-12-08T13:55:11Z
+=== UNAME ===
+Linux agentsvps 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== OS_RELEASE ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+=== DMI_PRODUCT ===
+sys_vendor: Micro Computer (HK) Tech Limited
+product_name: Venus series
+board_name: F7BSC
+bios_version: 1.09
+=== LSCPU ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 9 7940HS w/ Radeon 780M Graphics
+CPU family:                              25
+Model:                                   116
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                1
+CPU(s) scaling MHz:                      36%
+CPU max MHz:                             5263.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                7985.45
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc amd_ibpb_ret arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d ibpb_exit_to_user
+Virtualization:                          AMD-V
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+=== FREE_H ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.1Gi        12Gi       1.7Mi       1.3Gi        13Gi
+Swap:          4.0Gi          0B       4.0Gi
+=== MEMINFO ===
+MemTotal:       16149036 kB
+MemFree:        12893788 kB
+MemAvailable:   13948564 kB
+Buffers:           59356 kB
+Cached:          1242420 kB
+SwapCached:            0 kB
+Active:          2164292 kB
+Inactive:         593248 kB
+Active(anon):    1466260 kB
+Inactive(anon):        0 kB
+Active(file):     698032 kB
+Inactive(file):   593248 kB
+Unevictable:       27292 kB
+Mlocked:           27292 kB
+SwapTotal:       4194300 kB
+SwapFree:        4194300 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:              1608 kB
+Writeback:             0 kB
+=== LSBLK ===
+NAME                      MODEL                      SIZE TYPE TRAN   ROTA
+nvme0n1                   KINGSTON OM8PGP41024N-A0 953.9G disk nvme      0
+├─nvme0n1p1                                            1G part nvme      0
+├─nvme0n1p2                                            2G part nvme      0
+└─nvme0n1p3                                        950.8G part nvme      0
+  └─ubuntu--vg-ubuntu--lv                          950.8G lvm            0
+=== LSPCI_GPU ===
+00:00.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14e8]
+00:00.2 IOMMU [0806]: Advanced Micro Devices, Inc. [AMD] Device [1022:14e9]
+00:01.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]
+00:02.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]
+00:02.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ee]
+00:02.3 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ee]
+00:02.4 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ee]
+00:03.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]
+00:03.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel [1022:14ef]
+00:04.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]
+00:04.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel [1022:14ef]
+00:08.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]
+00:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]
+00:08.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]
+00:08.3 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]
+00:14.0 SMBus [0c05]: Advanced Micro Devices, Inc. [AMD] FCH SMBus Controller [1022:790b] (rev 71)
+00:14.3 ISA bridge [0601]: Advanced Micro Devices, Inc. [AMD] FCH LPC Bridge [1022:790e] (rev 51)
+00:18.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f0]
+00:18.1 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f1]
+00:18.2 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f2]
+00:18.3 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f3]
+00:18.4 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f4]
+00:18.5 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f5]
+00:18.6 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f6]
+00:18.7 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f7]
+c4:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c1)
+c4:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Rembrandt Radeon High Definition Audio Controller [1002:1640]
+c4:00.2 Encryption controller [1080]: Advanced Micro Devices, Inc. [AMD] Family 19h (Model 74h) CCP/PSP 3.0 Device [1022:15c7]
+c4:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15b9]
+c4:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15ba]
+c4:00.5 Multimedia controller [0480]: Advanced Micro Devices, Inc. [AMD] ACP/ACP3X/ACP6x Audio Coprocessor [1022:15e2] (rev 63)
+c4:00.6 Audio device [0403]: Advanced Micro Devices, Inc. [AMD] Family 17h/19h HD Audio Controller [1022:15e3]
+c5:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ec]
+c6:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ec]
+c6:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c0]
+c6:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c1]
+c6:00.5 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #1 [1022:1668]
+c6:00.6 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #2 [1022:1669]
+=== DRM_VRAM ===
+/sys/class/drm/card0/device/mem_info_gtt_total: 8268304384
+/sys/class/drm/card0/device/mem_info_gtt_used: 14151680
+/sys/class/drm/card0/device/mem_info_preempt_used: 0
+/sys/class/drm/card0/device/mem_info_vis_vram_total: 17179869184
+/sys/class/drm/card0/device/mem_info_vis_vram_used: 72192000
+/sys/class/drm/card0/device/mem_info_vram_total: 17179869184
+/sys/class/drm/card0/device/mem_info_vram_used: 72192000
+=== VULKANINFO_SUMMARY ===
+bash: line 28: vulkaninfo: command not found
+vulkaninfo not available
+=== SENSORS ===
+bash: line 30: sensors: command not found
+sensors not available
+=== THERMAL_ZONES ===
+thermal_zone0 (acpitz): 20000
+thermal_zone1 (iwlwifi_1): 31000
+=== OLLAMA_LIST ===
+/usr/local/bin/ollama
+ollama version is 0.40.14
+NAME                           ID              SIZE      MODIFIED    
+llama3.2:3b                    a80c4f17acd5    2.0 GB    4 weeks ago    
+qwen2.5:14b-instruct-q4_K_M    7cdf5a0187d5    9.0 GB    4 weeks ago    
+qwen2.5:7b-instruct-q4_K_M     845dbda0ea48    4.7 GB    4 weeks ago    
+=== LLAMA_CPP ===
+=== WHISPER_DIR ===
+/home/mo237/whisper.cpp/build/bin:
+total 11620
+drwxrwxr-x 2 mo237 mo237    4096 Nov  8 16:30 .
+drwxrwxr-x 9 mo237 mo237    4096 Nov  8 16:29 ..
+-rwxrwxr-x 1 mo237 mo237   17480 Nov  8 16:29 bench
+lrwxrwxrwx 1 mo237 mo237      17 Nov  8 16:29 libggml-base.so -> libggml-base.so.0
+lrwxrwxrwx 1 mo237 mo237      22 Nov  8 16:29 libggml-base.so.0 -> libggml-base.so.0.29.0
+-rwxrwxr-x 1 mo237 mo237  970568 Nov  8 16:29 libggml-base.so.0.29.0
+lrwxrwxrwx 1 mo237 mo237      16 Nov  8 16:29 libggml-cpu.so -> libggml-cpu.so.0
+lrwxrwxrwx 1 mo237 mo237      21 Nov  8 16:29 libggml-cpu.so.0 -> libggml-cpu.so.0.29.0
+-rwxrwxr-x 1 mo237 mo237 1418624 Nov  8 16:29 libggml-cpu.so.0.29.0
+lrwxrwxrwx 1 mo237 mo237      12 Nov  8 16:29 libggml.so -> libggml.so.0
+lrwxrwxrwx 1 mo237 mo237      17 Nov  8 16:29 libggml.so.0 -> libggml.so.0.29.0
+-rwxrwxr-x 1 mo237 mo237   60648 Nov  8 16:29 libggml.so.0.29.0
+lrwxrwxrwx 1 mo237 mo237      16 Nov  8 16:29 libparakeet.so -> libparakeet.so.1
+lrwxrwxrwx 1 mo237 mo237      20 Nov  8 16:29 libparakeet.so.1 -> libparakeet.so.1.9.5
+-rwxrwxr-x 1 mo237 mo237  188888 Nov  8 16:29 libparakeet.so.1.9.5
+lrwxrwxrwx 1 mo237 mo237      15 Nov  8 16:29 libwhisper.so -> libwhisper.so.1
+lrwxrwxrwx 1 mo237 mo237      19 Nov  8 16:29 libwhisper.so.1 -> libwhisper.so.1.9.5
+-rwxrwxr-x 1 mo237 mo237  635232 Nov  8 16:29 libwhisper.so.1.9.5
+-rwxrwxr-x 1 mo237 mo237   17480 Nov  8 16:29 main
+-rwxrwxr-x 1 mo237 mo237  648072 Nov  8 16:29 parakeet-cli
+-rwxrwxr-x 1 mo237 mo237  198224 Nov  8 16:29 parakeet-quantize
+-rwxrwxr-x 1 mo237 mo237  633288 Nov  8 16:29 test-common-utf8
+-rwxrwxr-x 1 mo237 mo237  634584 Nov  8 16:29 test-parakeet
+-rwxrwxr-x 1 mo237 mo237  643336 Nov  8 16:29 test-parakeet-full-diffusion
+-rwxrwxr-x 1 mo237 mo237  634336 Nov  8 16:29 test-parakeet-full-gb1
+-rwxrwxr-x 1 mo237 mo237  634336 Nov  8 16:29 test-parakeet-full-jfk
+-rwxrwxr-x 1 mo237 mo237  634272 Nov  8 16:29 test-vad
+-rwxrwxr-x 1 mo237 mo237  634104 Nov  8 16:29 test-vad-full
+-rwxrwxr-x 1 mo237 mo237   16200 Nov  8 16:29 test-whisper-buffer-loader
+-rwxrwxr-x 1 mo237 mo237   17048 Nov  8 16:29 test-whisper-lang-detect-abort
+-rwxrwxr-x 1 mo237 mo237   16416 Nov  8 16:29 test-whisper-zero-samples
+-rwxrwxr-x 1 mo237 mo237   26376 Nov  8 16:29 whisper-bench
+-rwxrwxr-x 1 mo237 mo237  998200 Nov  8 16:29 whisper-cli
+-rwxrwxr-x 1 mo237 mo237  207928 Nov  8 16:29 whisper-quantize
+-rwxrwxr-x 1 mo237 mo237 1309560 Nov  8 16:30 whisper-server
+-rwxrwxr-x 1 mo237 mo237  647608 Nov  8 16:29 whisper-vad-speech-segments
+
+/home/mo237/whisper.cpp/models:
+total 566788
+drwxrwxr-x  2 mo237 mo237      4096 Nov  8 16:31 .
+drwxrwxr-x 20 mo237 mo237      4096 Nov  8 16:29 ..
+-rw-rw-r--  1 mo237 mo237      4897 Nov  8 16:29 convert-h5-to-coreml.py
+-rw-rw-r--  1 mo237 mo237      7891 Nov  8 16:29 convert-h5-to-ggml.py
+-rwxrwxr-x  1 mo237 mo237     14352 Nov  8 16:29 convert-parakeet-to-ggml.py
+-rw-rw-r--  1 mo237 mo237     10613 Nov  8 16:29 convert-pt-to-ggml.py
+-rw-rw-r--  1 mo237 mo237      7231 Nov  8 16:29 convert-silero-vad-to-ggml.py
+-rw-rw-r--  1 mo237 mo237     13078 Nov  8 16:29 convert-whisper-to-coreml.py
+-rw-rw-r--  1 mo237 mo237      1965 Nov  8 16:29 convert-whisper-to-openvino.py
+-rwxrwxr-x  1 mo237 mo237      2984 Nov  8 16:29 download-coreml-model.sh
+-rw-rw-r--  1 mo237 mo237      3105 Nov  8 16:29 download-ggml-model.cmd
+-rwxrwxr-x  1 mo237 mo237      3964 Nov  8 16:29 download-ggml-model.sh
+-rw-rw-r--  1 mo237 mo237      2466 Nov  8 16:29 download-vad-model.cmd
+-rwxrwxr-x  1 mo237 mo237      2989 Nov  8 16:29 download-vad-model.sh
+-rw-rw-r--  1 mo237 mo237       751 Nov  8 16:29 download-vitisai-model.cmd
+-rw-rw-r--  1 mo237 mo237      6293 Nov  8 16:29 download-vitisai-model.ps1
+-rwxrwxr-x  1 mo237 mo237      6878 Nov  8 16:29 download-vitisai-model.sh
+-rw-rw-r--  1 mo237 mo237    575451 Nov  8 16:29 for-tests-ggml-base.bin
+-rw-rw-r--  1 mo237 mo237    586836 Nov  8 16:29 for-tests-ggml-base.en.bin
+-rw-rw-r--  1 mo237 mo237    575451 Nov  8 16:29 for-tests-ggml-large.bin
+-rw-rw-r--  1 mo237 mo237    575451 Nov  8 16:29 for-tests-ggml-medium.bin
+-rw-rw-r--  1 mo237 mo237    586836 Nov  8 16:29 for-tests-ggml-medium.en.bin
+-rw-rw-r--  1 mo237 mo237     14299 Nov  8 16:29 for-tests-ggml-parakeet-tdt-bad-nfft0.bin
+-rw-rw-r--  1 mo237 mo237     16603 Nov  8 16:29 for-tests-ggml-parakeet-tdt.bin
+-rw-rw-r--  1 mo237 mo237    575451 Nov  8 16:29 for-tests-ggml-small.bin
+-rw-rw-r--  1 mo237 mo237    586836 Nov  8 16:29 for-tests-ggml-small.en.bin
+-rw-rw-r--  1 mo237 mo237    575451 Nov  8 16:29 for-tests-ggml-tiny.bin
+-rw-rw-r--  1 mo237 mo237    586836 Nov  8 16:29 for-tests-ggml-tiny.en.bin
+-rw-rw-r--  1 mo237 mo237    885098 Nov  8 16:29 for-tests-silero-v6.2.0-ggml.bin
+-rwxrwxr-x  1 mo237 mo237      1565 Nov  8 16:29 generate-coreml-interface.sh
+-rwxrwxr-x  1 mo237 mo237      1327 Nov  8 16:29 generate-coreml-model.sh
+-rwxrwxr-x  1 mo237 mo237      8654 Nov  8 16:29 generate-parakeet-test-model.py
+-rw-rw-r--  1 mo237 mo237 574041195 Nov  8 16:32 ggml-large-v3-turbo-q5_0.bin
+-rw-rw-r--  1 mo237 mo237      3602 Nov  8 16:29 ggml_to_pt.py
+-rw-rw-r--  1 mo237 mo237         6 Nov  8 16:29 .gitignore
+-rw-rw-r--  1 mo237 mo237      5745 Nov  8 16:29 README.md
+-rw-rw-r--  1 mo237 mo237        50 Nov  8 16:29 requirements-coreml.txt
+-rw-rw-r--  1 mo237 mo237        45 Nov  8 16:29 requirements-openvino.txt
+-rw-rw-r--  1 mo237 mo237        19 Nov  8 16:29 requirements-parakeet.txt
+=== LAYA_ENV ===
+total 156
+drwxrwxr-x 2 mo237 mo237 4096 Nov  8 16:56 .
+drwxrwxr-x 6 mo237 mo237 4096 Nov  8 16:56 ..
+-rw-r--r-- 1 mo237 mo237 2036 Nov  8 16:48 activate
+-rw-r--r-- 1 mo237 mo237  924 Nov  8 16:48 activate.csh
+-rw-r--r-- 1 mo237 mo237 2199 Nov  8 16:48 activate.fish
+-rw-r--r-- 1 mo237 mo237 9033 Nov  8 16:48 Activate.ps1
+-rwxrwxr-x 1 mo237 mo237  179 Nov  8 16:56 cffi-gen-src
+-rwxrwxr-x 1 mo237 mo237  180 Nov  8 16:56 f2py
+-rwxrwxr-x 1 mo237 mo237  185 Nov  8 16:56 hf
+-rwxrwxr-x 1 mo237 mo237  175 Nov  8 16:56 httpx2
+-rwxrwxr-x 1 mo237 mo237  171 Nov  8 16:56 idna
+-rwxrwxr-x 1 mo237 mo237  169 Nov  8 16:56 isympy
+-rwxrwxr-x 1 mo237 mo237  171 Nov  8 16:56 laya
+-rwxrwxr-x 1 mo237 mo237  177 Nov  8 16:56 laya-evals
+-rwxrwxr-x 1 mo237 mo237  178 Nov  8 16:56 laya-mcp-server
+-rwxrwxr-x 1 mo237 mo237  173 Nov  8 16:56 laya-serve
+-rwxrwxr-x 1 mo237 mo237  177 Nov  8 16:56 laya-train
+-rwxrwxr-x 1 mo237 mo237  184 Nov  8 16:56 markdown-it
+-rwxrwxr-x 1 mo237 mo237  180 Nov  8 16:56 numpy-config
+-rwxrwxr-x 1 mo237 mo237  235 Nov  8 16:48 pip
+-rwxrwxr-x 1 mo237 mo237  235 Nov  8 16:48 pip3
+-rwxrwxr-x 1 mo237 mo237  235 Nov  8 16:48 pip3.12
+-rwxrwxr-x 1 mo237 mo237  185 Nov  8 16:56 proton
+-rwxrwxr-x 1 mo237 mo237  185 Nov  8 16:56 proton-viewer
+-rwxrwxr-x 1 mo237 mo237  179 Nov  8 16:56 pygmentize
+lrwxrwxrwx 1 mo237 mo237    7 Nov  8 16:48 python -> python3
+lrwxrwxrwx 1 mo237 mo237   16 Nov  8 16:48 python3 -> /usr/bin/python3
+lrwxrwxrwx 1 mo237 mo237    7 Nov  8 16:48 python3.12 -> python3
+-rwxrwxr-x 1 mo237 mo237  195 Nov  8 16:56 tiny-agents
+=== PIPER_CHECK ===
+piper not installed

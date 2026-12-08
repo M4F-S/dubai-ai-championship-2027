@@ -1,0 +1,28 @@
+[PROVIDER] Connected to Local Ollama (qwen2.5:7b-instruct-q4_K_M)
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "wall_ms": 40472.33,
+  "c99_events": [
+    {
+      "type": "c99_execution",
+      "tool": "interaction_check",
+      "result": {
+        "verdict_id": 0,
+        "verdict": "CLINICAL_SAFE",
+        "alert_code": "DHA_NABIDH_SAFE",
+        "clinical_rationale": "Pharmacovigilance and DHA Ejadah claim checks passed.",
+        "is_safe": true,
+        "is_blocked": false,
+        "is_warning": false,
+        "execution_time_ms": 0.0244,
+        "engine": "C99_BARE_METAL",
+        "primary_drug": "Colchicine",
+        "concurrent_drug": "",
+        "egfr": 45.0
+      }
+    }
+  ],
+  "token_chars": 362,
+  "response_preview": "✅ **PHARMACOVIGILANCE VERIFICATION APPROVED (C99 Native Shield)**\n\n### 1. Clinical Evaluation Summary\n- **Prescription Status:** Clinically safe for dispensing.\n- **Alert Code:** `DHA_NABIDH_SAFE`\n- **CYP3A4 / Renal Clearance:** Verified within therapeutic safety margins.\n- **DHA NABIDH Continuity:*"
+}

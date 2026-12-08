@@ -1,0 +1,20 @@
+STATUS_AR: {
+  "engine": "piper",
+  "piper_available": true,
+  "is_real_speech": true,
+  "binary_path": "/home/mo237/piper/piper",
+  "model_path": "/home/mo237/piper/models/ar_JO-kareem-medium.onnx",
+  "language": "ar",
+  "notice": "Real local Piper ONNX neural TTS active."
+}
+STATUS_EN: {
+  "engine": "piper",
+  "piper_available": true,
+  "is_real_speech": true,
+  "binary_path": "/home/mo237/piper/piper",
+  "model_path": "/home/mo237/piper/models/en_US-lessac-medium.onnx",
+  "language": "en",
+  "notice": "Real local Piper ONNX neural TTS active."
+}
+PIPER_AR: piper real_speech= True latency_ms=3588.5 bytes= 336544 dur= 7.63
+PIPER_EN: piper real_speech= True latency_ms=1384.1 bytes= 284832 dur= 6.458
