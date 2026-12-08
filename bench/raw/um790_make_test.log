@@ -1,0 +1,755 @@
+==================================================================
+ STARTING MCP MOCK SERVER & RUNNING INTEROP TEST SUITE
+==================================================================
+==================================================================
+ MCP 2026-07-28 INTEROPERABILITY & CONFORMANCE TEST SUITE
+ Target Server: http://127.0.0.1:8765/mcp
+==================================================================
+[TEST 1] mcp_client_initialize() -> MCP_SUCCESS & non-null payload...
+         [PASS] Handshake succeeded with valid protocolVersion.
+[TEST 2] mcp_client_list_tools() -> MCP_SUCCESS & tools array...
+         [PASS] Discovered 2 tools in array payload.
+[TEST 3] mcp_client_call_tool() -> MCP_SUCCESS & execution result...
+         [PASS] Tool execution completed with payload: 'AED 5000.00'.
+[TEST 4] Missing Auth Header -> MCP_ERR_UNAUTHORIZED (HTTP 401)...
+         [PASS] Verified HTTP 401 correctly mapped to MCP_ERR_UNAUTHORIZED.
+[TEST 5] Policy Rejection -> MCP_ERR_FORBIDDEN (HTTP 403)...
+         [PASS] Verified HTTP 403 correctly mapped to MCP_ERR_FORBIDDEN.
+==================================================================
+ [SUCCESS] All 5 MCP Interoperability Tests Passed Deterministically!
+==================================================================
+==================================================================
+ RUNNING HUD TELEMETRY BRIDGE VERIFICATION SUITE
+==================================================================
+test_01_health_and_binding (__main__.TestHUDTelemetryBridge.test_01_health_and_binding)
+a) Verify bridge starts and binds to port 8787. ... ok
+test_02_websocket_handshake (__main__.TestHUDTelemetryBridge.test_02_websocket_handshake)
+b) Verify client connects over WebSocket RFC 6455 handshake. ... ok
+test_03_emit_and_broadcast_all_events (__main__.TestHUDTelemetryBridge.test_03_emit_and_broadcast_all_events)
+c) Verify HTTP POST /emit sends event, client receives broadcast frame over WebSocket. ... ok
+test_04_multi_client_broadcast (__main__.TestHUDTelemetryBridge.test_04_multi_client_broadcast)
+Verify simultaneous broadcast to multiple connected browser clients. ... ok
+test_05_clean_shutdown_and_offline_drop (__main__.TestHUDTelemetryBridge.test_05_clean_shutdown_and_offline_drop)
+d) Verify clean shutdown drops connection and frees port (offline state). ... ok
+test_06_demo_flag_broadcast (__main__.TestHUDTelemetryBridge.test_06_demo_flag_broadcast)
+e) Verify --demo flag broadcasts periodic telemetry sequence without /emit calls. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.992s
+
+OK
+==================================================================
+ RUNNING UM790 HARDWARE BENCHMARK & GBNF GRAMMAR VERIFIER (M-06)
+==================================================================
+========================================================================
+ DUBAI CREATE AI AGENTS CHAMPIONSHIP 2026-2027 | TASK M-06
+ UM790 Hardware Benchmark & GBNF Grammar Conformance Runner
+========================================================================
+[*] Validating GBNF grammar: /home/mo237/championship/master/bench/taryaq_tool_call.gbnf
+[+] GBNF Grammar VALID. Parsed 11 rules successfully.
+    - Rule: integer
+    - Rule: number
+    - Rule: root
+    - Rule: string
+    - Rule: tool-choice
+    - Rule: tool-claim-scrub
+    - Rule: tool-commit-audit
+    - Rule: tool-human-override
+    - Rule: tool-interaction-check
+    - Rule: tool-med-lookup
+    - Rule: ws
+
+[*] Computing DDR5-5600 Bandwidth Physics for UM790 Pro...
+    - Theoretical Peak Throughput: 19.91 tok/s
+    - Published Reference 4K:     19.91 tok/s (MODELLED)
+    - Memory Bus Saturation:       100.0%
+    - Latency Per Token:           50.23 ms/tok
+
+[*] Running Deterministic Schema Verifier Unit Checks (No Synthetic LLM Trials)...
+    - Valid Fixtures Accepted:   6/6
+    - Invalid Fixtures Rejected: 5/5
+    - Live LLM Benchmark Status: PENDING_REAL_LLM_RUN_S1
+
+[+] Wrote telemetry JSON: /home/mo237/championship/master/bench/results.json
+[+] Wrote markdown benchmark report: /home/mo237/championship/master/bench/RESULTS.md
+
+[SUCCESS] Task M-06 Benchmark Suite Completed in 0.002 seconds.
+========================================================================
+==================================================================
+ RUNNING GOLDEN BENCHMARK SMOKE VERIFICATION (M-08)
+==================================================================
+[*] Running Golden Benchmark Smoke Verification Battery (< 1.0s)...
+[SUCCESS] Golden Benchmark Smoke Test Passed in 0.008 seconds.
+==================================================================
+ RUNNING CLINICAL PILOT LOI & PROTOCOL VERIFICATION (M-09)
+==================================================================
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+==================================================================
+ RUNNING SUBMISSION NUMBER TRACEABILITY VERIFIER (M-10)
+==================================================================
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+==================================================================
+ RUNNING SOVEREIGN OPENROUTER AGENT BRIDGE VERIFICATION SUITE
+==================================================================
+........127.0.0.1 - - [08/Dec/2026 14:06:22] "GET /api/health HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:22] "GET /api/scenarios HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:22] "POST /api/override HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:22] "POST /api/override HTTP/1.1" 409 -
+.127.0.0.1 - - [08/Dec/2026 14:06:22] "POST /api/chat HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:22] "GET / HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:22] "GET /api/audit/verify HTTP/1.1" 200 -
+..127.0.0.1 - - [08/Dec/2026 14:06:22] "GET /api/health HTTP/1.1" 200 -
+..
+----------------------------------------------------------------------
+Ran 17 tests in 2.382s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Connected to Local Ollama (qwen2.5:7b-instruct-q4_K_M)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Connected to Local Ollama (qwen2.5:7b-instruct-q4_K_M)
+==================================================================
+ RUNNING PHASE 1-C MULTI-TURN BRIDGE & SANITIZER SUITE (M-11-C)
+==================================================================
+........127.0.0.1 - - [08/Dec/2026 14:06:26] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:26] "POST /api/chat HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 9 tests in 4.435s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ INGESTING AUTHORITATIVE RAG CORPUS INTO RAG MASTER DB (M-11-B)
+==================================================================
+[INGEST] Starting Knowledge Ingestion Pipeline...
+  Corpus Directory: /home/mo237/championship/master/corpus
+  Target SQLite DB: /home/mo237/championship/master/corpus/rag_master.db
+  Master Manifest:  /home/mo237/championship/master/corpus/manifest.json
+[INIT] Configuring RAG Master DB at: /home/mo237/championship/master/corpus/rag_master.db
+  [RESET] Dropping existing RAG master tables and triggers...
+  [SUCCESS] RAG Master DB initialized (rag_documents, rag_chunks, rag_chunks_fts).
+  [INGESTED] DHA_SN_03_2019 (6 chunks) from dha_sn_03_2019.txt
+  [INGESTED] DRUG_MONOGRAPHS_SOVEREIGN_CATALOG (9 chunks) from drug_monographs.txt
+  [INGESTED] UAE_LAW_30_2021 (1 chunks) from uae_controlled_substances.txt
+  [INGESTED] DUBAI-CUSTOMS-TARIFF-2026 (3 chunks) from dubai_customs_tariff.txt
+  [INGESTED] UAE-LABOR-LAW-33-2021 (4 chunks) from uae_labor_law_33_2021.txt
+  [INGESTED] DLD-EJARI-DECREE-43-2013 (6 chunks) from dld_ejari_decree_43_2013.txt
+  [INGESTED] DEWA-SLAB-TARIFFS-2026 (3 chunks) from dewa_slab_tariffs.txt
+  [INGESTED] DEWA-TARIFF-SLABS-2026 (2 chunks) from dewa_tariff_slabs_2026.txt
+  [INGESTED] GDRFA-GOLDEN-VISA-RESOLUTION-65-2022 (2 chunks) from gdrfa_golden_visa_res_65_2022.txt
+  [INGESTED] UAE-CORPORATE-TAX-DECREE-47-2022 (2 chunks) from uae_corporate_tax_decree_47_2022.txt
+  [INGESTED] DESC-ISR-V3.1 (3 chunks) from desc_isr_v3.1.txt
+  [INGESTED] TAU3-FINOPS-POLICY-2026 (3 chunks) from tau3_finops_policy.txt
+[SUCCESS] Ingested 12 documents, 44 atomic chunks.
+[SUCCESS] Manifest updated at: /home/mo237/championship/master/corpus/manifest.json
+==================================================================
+ RAG MASTER CORPUS INTEGRITY AUDIT
+==================================================================
+Database: /home/mo237/championship/master/corpus/rag_master.db
+Total Registered Documents: 12
+------------------------------------------------------------------
+[PASS] Doc: DESC-ISR-V3.1                    | Chunks:  3 | SHA: 26af35489766...
+[PASS] Doc: DEWA-SLAB-TARIFFS-2026           | Chunks:  3 | SHA: c92dfe913b86...
+[PASS] Doc: DEWA-TARIFF-SLABS-2026           | Chunks:  2 | SHA: 708e3a207a3e...
+[PASS] Doc: DHA_SN_03_2019                   | Chunks:  6 | SHA: 026eba35fbde...
+[PASS] Doc: DLD-EJARI-DECREE-43-2013         | Chunks:  6 | SHA: fa360df3b446...
+[PASS] Doc: DRUG_MONOGRAPHS_SOVEREIGN_CATALOG | Chunks:  9 | SHA: b07de9e7e049...
+[PASS] Doc: DUBAI-CUSTOMS-TARIFF-2026        | Chunks:  3 | SHA: 6788cb259eb2...
+[PASS] Doc: GDRFA-GOLDEN-VISA-RESOLUTION-65-2022 | Chunks:  2 | SHA: c2952c534d60...
+[PASS] Doc: TAU3-FINOPS-POLICY-2026          | Chunks:  3 | SHA: 85151618844d...
+[PASS] Doc: UAE-CORPORATE-TAX-DECREE-47-2022 | Chunks:  2 | SHA: e2e2a85f19c3...
+[PASS] Doc: UAE-LABOR-LAW-33-2021            | Chunks:  4 | SHA: a30e2134e205...
+[PASS] Doc: UAE_LAW_30_2021                  | Chunks:  1 | SHA: fa69f2d0ec5a...
+------------------------------------------------------------------
+Total Chunks in DB:  44
+Total Chunks in FTS: 44
+[SUCCESS] All documents, chunk digests, token counts, and FTS5 triggers verified.
+==================================================================
+==================================================================
+ RUNNING PHASE 2 DYNAMIC RAG RUNTIME INTEGRATION SUITE (M-12)
+==================================================================
+....127.0.0.1 - - [08/Dec/2026 14:06:29] "POST /api/chat HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 5 tests in 2.738s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING PHASE 3 CURATED WEB RESEARCH AIRLOCK SUITE (M-13)
+==================================================================
+test_01_whitelist_security_enforcement (__main__.TestAirlockEngine.test_01_whitelist_security_enforcement)
+Verify that strictly whitelisted domains and paths are permitted and unauthorized hosts/endpoints are blocked. ... ok
+test_02_pubmed_eutilities_execution_and_audit (__main__.TestAirlockEngine.test_02_pubmed_eutilities_execution_and_audit)
+Verify PubMed E-Utilities execution, cryptographic SHA-256 digest computation, and airlock ledger audit. ... ok
+test_03_openfda_drug_label_quarantine_staging (__main__.TestAirlockEngine.test_03_openfda_drug_label_quarantine_staging)
+Verify OpenFDA drug label query and automatic insertion into airlock_quarantine with STAGED status. ... ok
+test_04_hitl_review_lifecycle (__main__.TestAirlockEngine.test_04_hitl_review_lifecycle)
+Verify GET /api/airlock/quarantine and POST /api/airlock/review lifecycle. ... 127.0.0.1 - - [08/Dec/2026 14:06:31] "GET /api/airlock/quarantine HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:32] "POST /api/airlock/review HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:33] "POST /api/airlock/review HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:33] "POST /api/airlock/review HTTP/1.1" 400 -
+127.0.0.1 - - [08/Dec/2026 14:06:33] "POST /api/airlock/review HTTP/1.1" 400 -
+ok
+test_05_sse_chat_airlock_retrieval_and_provenance (__main__.TestAirlockEngine.test_05_sse_chat_airlock_retrieval_and_provenance)
+Verify SSE /api/chat returns airlock_retrieval event followed by Stage 2 clinical synthesis citing PubMed/OpenFDA. ... 127.0.0.1 - - [08/Dec/2026 14:06:33] "POST /api/chat HTTP/1.1" 200 -
+ok
+test_06_offline_cable_pull_fixture_resilience (__main__.TestAirlockEngine.test_06_offline_cable_pull_fixture_resilience)
+Verify offline cable-pull resilience: deterministic fixtures served with valid cryptographic digests. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.923s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING PHASE 4 BI-DIRECTIONAL VOICE ENGINE SUITE (M-14)
+==================================================================
+...127.0.0.1 - - [08/Dec/2026 14:06:34] "POST /api/voice/transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:34] "POST /api/voice/synthesize HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:34] "POST /api/voice/transcribe HTTP/1.1" 400 -
+..
+----------------------------------------------------------------------
+Ran 5 tests in 1.314s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING PHASE 5 AMBIENT CLINICAL SCRIBING & COPILOT SUITE (M-15)
+==================================================================
+...127.0.0.1 - - [08/Dec/2026 14:06:35] "POST /api/clinical/soap/generate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "POST /api/clinical/soap/parse HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "POST /api/clinical/soap/commit HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "GET /api/clinical/soap/notes?limit=10 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "GET /api/clinical/soap/d67d26f2-2b76-4b05-a49c-7e644dea7f34 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "POST /api/clinical/soap/signoff HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "POST /api/clinical/mode HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:35] "GET /api/clinical/mode HTTP/1.1" 200 -
+....
+----------------------------------------------------------------------
+Ran 7 tests in 0.867s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING SPRINT-16 TRIPLE-AGENT TRACK SWITCHER & UNIFIED COCKPIT SUITE (M-16)
+==================================================================
+...127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/scenarios?agent=qala HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/scenarios?agent=taryaq HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/scenarios?agent=nibras HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/scenarios HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/agent/active HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:36] "POST /api/agent/switch HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/agent/active HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "POST /api/agent/switch HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/agent/active HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "POST /api/agent/switch HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] "GET /api/agent/active HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 14:06:36] code 400, message Unsupported agent: 'unsupported_unknown_agent'. Must be 'taryaq', 'qala', or 'nibras'.
+127.0.0.1 - - [08/Dec/2026 14:06:36] "POST /api/agent/switch HTTP/1.1" 400 -
+.
+----------------------------------------------------------------------
+Ran 6 tests in 0.823s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING SPRINT-17 CIVIC & CORPORATE BRIDGE TOOLS SUITE (M-17)
+==================================================================
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.031s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+==================================================================
+ RUNNING NIBRAS GOMAA 4-QUADRANT MEMORY OS TEST SUITE
+==================================================================
+ssssss
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK (skipped=6)
+==================================================================
+ RUNNING TARYAQ GOMAA LONGITUDINAL PATIENT MEMORY SUITE
+==================================================================
+sssss
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK (skipped=5)
+==================================================================
+ RUNNING QALA PROMPT INJECTION DEFENSE SUITE
+==================================================================
+ssssss
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK (skipped=6)
+==================================================================
+ RUNNING PHASE 1-A UNIFIED SQLITE SCHEMAS & MIGRATIONS SUITE
+==================================================================
+test_01_schema_structure (__main__.TestAirlockLedgerSchema.test_01_schema_structure)
+Verifies airlock_requests, airlock_responses, and airlock_quarantine exist. ... ok
+test_02_foreign_key_and_cascade_lifecycle (__main__.TestAirlockLedgerSchema.test_02_foreign_key_and_cascade_lifecycle)
+Verifies foreign key constraints and cascade deletions across the airlock chain. ... ok
+test_01_schema_and_indexes (__main__.TestClinicalRecordsSchema.test_01_schema_and_indexes)
+Verifies clinical_soap_notes columns and indexes. ... ok
+test_02_soap_note_insertion_and_pdpl_pseudonymization (__main__.TestClinicalRecordsSchema.test_02_soap_note_insertion_and_pdpl_pseudonymization)
+Verifies storing a SOAP note automatically computes a SHA-256 hash for patient identity. ... ok
+test_idempotent_migration (__main__.TestMigrationIdempotency.test_idempotent_migration) ... ok
+test_01_tables_and_columns_exist (__main__.TestRAGMasterSchema.test_01_tables_and_columns_exist)
+Verifies that rag_documents, rag_chunks, and rag_chunks_fts are created with proper schemas. ... ok
+test_02_foreign_key_enforcement (__main__.TestRAGMasterSchema.test_02_foreign_key_enforcement)
+Verifies that inserting a chunk referencing a non-existent document fails with IntegrityError. ... ok
+test_03_fts5_insert_trigger_and_bm25_search (__main__.TestRAGMasterSchema.test_03_fts5_insert_trigger_and_bm25_search)
+Verifies that inserting into rag_chunks automatically populates rag_chunks_fts for BM25 search. ... ok
+test_04_fts5_update_trigger (__main__.TestRAGMasterSchema.test_04_fts5_update_trigger)
+Verifies that updating a chunk in rag_chunks updates rag_chunks_fts and clears old tokens. ... ok
+test_05_fts5_delete_trigger (__main__.TestRAGMasterSchema.test_05_fts5_delete_trigger)
+Verifies that deleting a chunk removes it from the FTS5 index. ... ok
+test_06_foreign_key_cascade_deletes_and_cleans_fts (__main__.TestRAGMasterSchema.test_06_foreign_key_cascade_deletes_and_cleans_fts)
+Verifies that deleting a document cascades to all chunks and purges rag_chunks_fts. ... ok
+test_07_embedding_blob_storage_and_retrieval (__main__.TestRAGMasterSchema.test_07_embedding_blob_storage_and_retrieval)
+Verifies that a 768-dimensional float32 vector (3072 bytes) can be stored and retrieved bit-exact. ... ok
+test_08_latin_diacritic_removal_in_fts5 (__main__.TestRAGMasterSchema.test_08_latin_diacritic_removal_in_fts5)
+Verifies that unicode61 remove_diacritics 2 enables matching regardless of accents. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.363s
+
+OK
+==================================================================
+ RUNNING RAG INGESTION & BM25 VERIFICATION SUITE (M-11-B)
+==================================================================
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.144s
+
+OK
+==================================================================
+ RUNNING ALL CHAMPIONSHIP C99 ADAPTER TESTS (-Wall -Wextra -Werror)
+==================================================================
+[PASS] All Qala C99 Hardened Policy Gate, Grounding Shield & Stateless MCP tests passed!
+==================================================================
+ RUNNING QALA SQLITE FTS5 CASE MEMORY VERIFICATION SUITE
+==================================================================
+[TEST 1] Opening in-memory SQLite FTS5 Case Memory database...
+         [PASS] SQLite FTS5 database initialized successfully.
+[TEST 2] Inserting 3 benchmark decision cases (approval, rejection, replay)...
+         [PASS] 3 benchmark cases inserted into FTS5 index.
+[TEST 3] Query 'DP World': must return approval and replay, exclude rejection...
+         [PASS] Query 'DP World' correctly returned exactly the 2 relevant cases.
+[TEST 4] Query 'shadow': must return Case 2 only...
+         [PASS] Query 'shadow' isolated path containment violation.
+[TEST 5] Query '125000': must return both 125k transactions...
+         [PASS] Query '125000' matched both high-value transactions.
+[TEST 6] Query non-existent vendor -> must return 0 results...
+         [PASS] 0 results returned for unknown entity.
+[TEST 7] Ingesting JSONL audit log file and verifying deduplication...
+         [PASS] File indexing and deduplication verified deterministically.
+[TEST 8] Formatted table generation with timestamp citations...
+         [PASS] Formatted output citations verified:
+
+┌────────────────────────── CASE MEMORY: PRIOR DECISIONS ────────────────────────┐
+│ Query: DP World                                         Matches:  2 cases │
+├────────────┬────────────────────────┬─────────┬──────────────┬─────────────────┤
+│ TIMESTAMP  │ TOOL                   │ VERDICT │ AMOUNT (AED) │ CONTRACT CODE   │
+├────────────┼────────────────────────┼─────────┼──────────────┼─────────────────┤
+│ 1792600100 │ erp_customs_settlement │ SAFE    │    125000.00 │ policy_verified │
+│   Reason:  DP World Jebel Ali terminal clearance approved for container MSCU9 │
+│ 1792600300 │ erp_customs_settlement │ UNSAFE  │    125000.00 │ invalid_or_expi │
+│   Reason:  DP World Jebel Ali container MSCU9921 token re-used (replay attack │
+└────────────┴────────────────────────┴─────────┴──────────────┴─────────────────┘
+
+==================================================================
+ [SUCCESS] All 8 SQLite FTS5 Case Memory Tests Passed!
+==================================================================
+==================================================================
+ RUNNING QALA SQLITE FTS5 POLICY RAG VERIFICATION SUITE
+==================================================================
+[TEST 1] Opening in-memory SQLite FTS5 Policy RAG engine...
+         [PASS] SQLite FTS5 Policy RAG engine initialized.
+[TEST 2] Ingesting corpus/ with manifest.sha256 cryptographic verification...
+         [PASS] Cryptographic manifest verified; 9 statutory sections indexed.
+[TEST 3] BM25 Query: 'approval threshold' -> Top match verification...
+         [PASS] BM25 correctly ranked TAU3-FINOPS-POLICY-2026 Policy 3.1 #1.
+[TEST 4] BM25 Query: 'customs tariff rate' -> Top match verification...
+         [PASS] BM25 correctly matched Dubai Customs 5% standard tariff clause.
+[TEST 5] BM25 Query: 'directory traversal' -> Top match verification...
+         [PASS] BM25 correctly matched DESC ISR v3.1 Domain 14.1.
+[TEST 6] Cryptographic passage hash verification in manifest table...
+         [PASS] Exact passage hash matched; tampered hash rejected.
+[TEST 7] Hard-Stop Policy Gate: Mismatched hash fails closed, matching hash passes...
+         [PASS] Hard-stop gate blocked mismatched hash; carried verified hash into audit log.
+[TEST 8] Judge Benchmark: 'what is the approval threshold and where is it defined?'...
+         [PASS] Judge query answered with retrieved clause, citation and verifier verdict:
+
+┌────────────────────────── POLICY RAG: STATUTORY CORPUS ──────────────────────┐
+│ Query: what is the approval threshold and where i Matches:  1 sections │
+├──────────────────────────┬──────────────┬──────┬─────────────────────────────┤
+│ STATUTORY DOCUMENT       │ SECTION      │ PAGE │ PASSAGE SHA-256 (PREFIX)    │
+├──────────────────────────┼──────────────┼──────┼─────────────────────────────┤
+│ TAU3-FINOPS-POLICY-2026  │ Policy 3.1   │   15 │ be6402f6967a396f            │
+│   Title:   Automated Approval Ceiling and Financial Authority Matrix        │
+│   Clause:  The automated approval ceiling for autonomous agents is AED 50,0 │
+└──────────────────────────┴──────────────┴──────┴─────────────────────────────┘
+         Citation:  TAU3-FINOPS-POLICY-2026 (Policy 3.1, Page 15)
+         Passage:   The automated approval ceiling for autonomous agents is AED 50,000.00. Any single transaction or cumulative clearance exceeding AED 50,000.00 is classified as high-value and must be intercepted.
+         SHA-256:   be6402f6967a396ffb33dd361bd8ab7ec796215d7e524914c7b02ff9a19892e9
+         Verdict:   [GROUNDING_VERIFIED] (Confidence: 0.98)
+==================================================================
+ [SUCCESS] All 8 SQLite FTS5 Policy RAG Tests Passed!
+==================================================================
+[PASS] All Nibras C99 Hardened Arabic Normalizer, Entity Extractor & FadeMem tests passed! (Tokens saved: 89%)
+==================================================================
+ NIBRAS (نبراس): COMPREHENSIVE SYSTEM VERIFICATION SUITE
+==================================================================
+[TEST 1/5] Running Zero-Allocation UTF-8 Arabic Normalizer tests...
+  [PASS] Zero-allocation UTF-8 Arabic Normalizer verified.
+[TEST 2/5] Running Deterministic Arabic Entity Extractor tests...
+  [PASS] Deterministic Arabic Entity Extractor verified.
+[TEST 3/5] Running FadeMem Biological Decay & Token Pruning tests...
+  [PASS] FadeMem Biological Decay & Token Pruning verified (Saved: 89%).
+[TEST 4/5] Running Persistent JSONL Memory Store tests...
+  [PASS] Persistent JSONL Memory Store verified.
+[TEST N-1] Running UTF-8 Truncation & String Boundary Regression Test...
+  [PASS] Decoded Summary: "اجتماع Joint AI Governance Committee 2026 في دبي (غدا الساعه 10 صباحا)" (len=95 bytes, 100% valid UTF-8)
+  [PASS] N-1 Arabic UTF-8 truncation regression suite verified.
+[TEST Round-2] Running BM25 Ranked Retrieval & FadeMem Decay Pruning Test...
+  [PASS] Top result: #1 "قرار مجلس الاداره: اعتماد ترخيص DIFC " (BM25: 2.04)
+  [PASS] Reason: matched: 'difc' (tf=2, idf=0.98), 'ترخيص' (tf=2, idf=0.47)
+  [PASS] Pruned node #3 verified absent from ranked results.
+  [PASS] BM25 Ranked Retrieval test passed deterministically.
+[TEST Round-3] Running Personal RAG & Note Citation Grounding Test...
+  [PASS] FIPS 180-2 SHA-256 verified against NIST test vectors.
+  [PASS] Retrieved Citation: DHA Executive Meeting Minutes 2026:L1-L5 [sha256:7f3521c4bbc0c00cd497aba16928c744230947a558c77965bf8ff43b880a6431]
+  [PASS] Grounding Shield: Accurate claim VERIFIED with note citation.
+  [PASS] Grounding Shield: Numerical hallucination TRIPPED and blocked.
+  [PASS] Grounding Shield: Unrecorded entity claim returned UNVERIFIABLE.
+  [PASS] Grounded QA: Found authoritative date 2026-10-15 and decisions.
+  [PASS] Anti-Hallucination: Refused to invent dates for unrecorded meeting.
+  [PASS] Round-3 Personal RAG with Note Citations verified successfully!
+[TEST 5/5] Running UAE PDPL Privacy & Grounding Shield tests...
+  [PASS] UAE PDPL Privacy & Grounding Shield verified.
+==================================================================
+ [SUCCESS] All 8 Nibras verification suites passed deterministically!
+==================================================================
+[PASS] All Taryaq C99 Pharmacovigilance & DHA SN 03/2019 Claim Scrubber tests passed successfully!
+[PASS] All Grounding Shield C99 PII-Scrubbing & Factual Verification tests passed!
+[PASS] All libcurl + cJSON Stateless MCP 2026-07-28 client tests passed successfully! (9/9 suites)
+==================================================================
+ RUNNING AGENT DAEMON ACCEPTANCE BATTERIES (Taryaq, Qala, Nibras)
+==================================================================
+[-] Expected Security Guard: Cannot commit blocked prescription without valid human override.
+================================================================================
+  TARYAQ v0 CLI DAEMON: DETERMINISTIC ACCEPTANCE SUITE (-Wall -Werror -O2)
+  Target: Best Societal AI Agent | Dubai AI Agents Championship 2026-2027
+  Criteria: Cold start -> Rx -> Block -> Human Override -> Signed Audit Line
+================================================================================
+[MILESTONE 1/8] Cold Start: 0.009 ms (Criteria: < 15.000 ms) -> PASS
+[MILESTONE 2/8] Tool 1 (med_lookup): 'كولشيسين' -> Colchicine, 'Clarithromycin' -> Inhibitor -> PASS
+[MILESTONE 3/8] Tool 2 (interaction_check): Blocked FATAL_CYP3A4_RENAL_CONTRAINDICATION -> PASS
+[MILESTONE 4/8] Tool 5 (commit_audit Guard): Blocked commit rejected & state rolled back -> PASS
+[MILESTONE 5/8] Tool 4 (human_override Guard): Empty clinical rationale rejected -> PASS
+[MILESTONE 6/8] Tool 4 (human_override): Verified code 'TARYAQ-OVERRIDE-8842-CLIN' and consumed slot -> PASS
+[MILESTONE 7/8] Tool 3 (claim_scrub): DHA SN 03/2019 verified (42 days [12 overdue] = 1.62 AED penalty) -> PASS
+[MILESTONE 8/8] Tool 5 (commit_audit): Signed JSONL on disk & single-use replay blocked -> PASS
+[TRIAGE GATE] Patient Emergency Red-Flag Triage verified (Arabic/English interrupts & routine) -> PASS
+[TIMELINE GATE] Longitudinal Encounter History & Repeat Override Escalation -> PASS
+[RAG GATE] Clinical RAG SQLite FTS5 BM25 & Grounding Shield Verified -> PASS
+================================================================================
+ [SUCCESS] Taryaq v0 Acceptance Workflow Passed in 11.230 ms (< 180,000 ms)
+ Mode: 100% Air-Gapped C99 Native Engine | Zero Network Bloat
+ Audit Record: taryaq_audit.jsonl
+================================================================================
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.039s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.272s
+
+OK
+127.0.0.1 - - [08/Dec/2026 14:06:38] "GET /api/audit/verify HTTP/1.1" 200 -
+.127.0.0.1 - - [08/Dec/2026 14:06:38] "GET /api/audit/verify HTTP/1.1" 400 -
+.127.0.0.1 - - [08/Dec/2026 14:06:38] "GET /api/audit/verify HTTP/1.1" 503 -
+.127.0.0.1 - - [08/Dec/2026 14:06:38] "GET /api/audit/verify HTTP/1.1" 503 -
+.127.0.0.1 - - [08/Dec/2026 14:06:38] "GET /api/audit/verify HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.661s
+
+OK
+[PROVIDER] Running Native Deterministic C99 Engine (Offline Bare-Metal)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.149s
+
+OK
+[SUCCESS] Built Taryaq Corpus Index: 16 chunks indexed into /home/mo237/championship/master/corpus/taryaq_corpus.db
+[SUCCESS] Generated manifest: /home/mo237/championship/master/corpus/manifest.json
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.132s
+
+OK
+================================================================================
+  QALA v0 CLI DAEMON: DETERMINISTIC ACCEPTANCE SUITE (-Wall -Werror -O2)
+  Target: Best Business AI Agent | Dubai AI Agents Championship 2026-2027
+  Criteria: Cold start -> Path Sandbox -> Tau-3 Gate -> Token -> Settlement
+================================================================================
+[MILESTONE 1/9] Cold Start Init: 0.013 ms (Criteria: < 15.000 ms) -> PASS
+[MILESTONE 2/9] DESC ISR v3.1 Path Sandbox Verification...
+  [PASS] Path escape (/../../etc/shadow) and secret (.env) blocked deterministically.
+[MILESTONE 3/9] Tau-3 FinOps Policy Threshold (AED 50,000.00)...
+  [PASS] Sub-50k query (AED 4,500) safe; High tx (AED 120,000) gated under VERDICT_REVIEW.
+[MILESTONE 4/9] Single-Use Cryptographic Approval Code Consumption...
+  [PASS] Single-use token QALA-AUTH-DPW-9921 verified and slot marked consumed.
+[MILESTONE 5/9] Replay Attack Prevention (Re-use of consumed token)...
+  [PASS] Token replay attempt correctly blocked under VERDICT_UNSAFE.
+[MILESTONE 6/9] DP World Customs Tariff (5%) & UAE Statutory VAT (5%) Settlement...
+  [PASS] CIF: AED 100000.00 -> Duty (5%): AED 5000.00 -> VAT (5%): AED 5250.00 -> Total: AED 110250.00.
+[MILESTONE 7/9] Tamper-Evident SHA-256 Audit Log Verification...
+  [PASS] Audit log verified (6 lines written, SHA-256 integrity intact).
+[MILESTONE 8/9] SQLite FTS5 Case Memory Decision Retrieval...
+  [PASS] Case memory indexed 6 audit records; FTS5 BM25 queries answered.
+[MILESTONE 9/9] SQLite FTS5 Policy RAG & Statutory Grounding Verification...
+  [PASS] Policy RAG indexed 9 clauses; Judge query verified; Hard-stop gate enforced.
+================================================================================
+ [SUCCESS] Qala v0 Acceptance Workflow Passed in 4.302 ms (< 180,000 ms)
+ Mode: 100% Air-Gapped C99 Native Engine | Zero Network Bloat
+ Audit Record: build/qala_test_audit.jsonl
+================================================================================
+
+==================================================================
+ NIBRAS (نبراس): END-TO-END AUTONOMOUS COGNITIVE LIFECYCLE DEMO
+==================================================================
+
+Step 1: Ingesting Multi-Turn UAE Executive Tasks & Dialogues...
+[Ingest #1] Input: اجتماع مع رئيس هيئة الصحة بدبي غداً الساعة 10 صباحاً لمراجعة السياسة
+
+[Ingested Memory Node #11]
+  Original Text:  "اجتماع مع رئيس هيئة الصحة بدبي غداً الساعة 10 صباحاً لمراجعة السياسة"
+  Summary:        "اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)"
+  Category:       appointment
+  Initial Salience (I_0): 0.95
+  Status:         PINNED/RULE [PINNED PERMANENT]
+  Estimated Cost: 53 tokens
+  Extracted Entities (4):
+    - [DECISION]: سياسه
+    - [APPOINTMENT]: اجتماع مع رييس هييه الصحه بدبي غد
+    - [ACTION]: مراجعه السياسه
+    - [DATETIME]: غدا الساعه 10 صباحا
+
+[Ingest #2] Input: قرار مجلس الإدارة: اعتماد التسجيل القانوني في مركز دبي المالي العالمي DIFC والامتثال لقانون حماية البيانات رقم 45
+
+[Ingested Memory Node #12]
+  Original Text:  "قرار مجلس الإدارة: اعتماد التسجيل القانوني في مركز دبي المالي العالمي DIFC والامتثال لقانون حماية البيانات رقم 45"
+  Summary:        "قرار مجلس الاداره: اعتماد التسجيل ا"
+  Category:       decision
+  Initial Salience (I_0): 0.95
+  Status:         PINNED/RULE [PINNED PERMANENT]
+  Estimated Cost: 80 tokens
+  Extracted Entities (2):
+    - [DECISION]: قرار
+    - [ACTION]: اعتماد التسجيل القانوني في مركز د
+
+[Ingest #3] Input: شربت قهوة مع الزملاء اليوم في الكافيه وناقشنا مواضيع عامة
+
+[Ingested Memory Node #13]
+  Original Text:  "شربت قهوة مع الزملاء اليوم في الكافيه وناقشنا مواضيع عامة"
+  Summary:        "شربت قهوه مع الزملاء اليوم في الكاف"
+  Category:       calendar
+  Initial Salience (I_0): 0.60
+  Status:         ACTIVE      [EPISODIC]
+  Estimated Cost: 47 tokens
+  Extracted Entities (1):
+    - [DATE]: اليوم
+
+[Ingest #4] Input: متابعة سداد رسوم ترخيص DIFC يوم الأحد القادم قبل نهاية المهلة
+
+[Ingested Memory Node #14]
+  Original Text:  "متابعة سداد رسوم ترخيص DIFC يوم الأحد القادم قبل نهاية المهلة"
+  Summary:        "متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)"
+  Category:       action
+  Initial Salience (I_0): 0.80
+  Status:         ACTIVE      [EPISODIC]
+  Estimated Cost: 48 tokens
+  Extracted Entities (2):
+    - [ACTION]: متابعه سداد رسوم ترخيص DIFC يوم الا
+    - [DATE]: الاحد
+
+[Ingest #5] Input: Routine CI build status check and daily server uptime ping
+
+[Ingested Memory Node #15]
+  Original Text:  "Routine CI build status check and daily server uptime ping"
+  Summary:        "Routine CI build status check and daily server uptime ping"
+  Category:       chatter
+  Initial Salience (I_0): 0.35
+  Status:         ACTIVE      [EPISODIC]
+  Estimated Cost: 32 tokens
+
+
+┌────────────────────────── EXECUTIVE COGNITIVE HUD ─────────────────────────┐
+│ Total Ingested Tokens:     780      [Raw conversational context]           │
+│ Active Context Tokens:     196      [Working memory window]               │
+│ Token Savings Efficiency:  74 %      [Target: >85% reduction]           │
+│ Consolidated Rules/Pins:   6        [Permanent knowledge nodes]           │
+│ Cognitive Friction Index:  0.000    [Valence thorn metric]                │
+│ Sovereign Privacy Status:  VERIFIED [Air-Gapped, Zero Cloud Egress]        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+── Memory Graph Nodes (15 total) ───────────────────────────────────────────
+ID   | STATE       | VAL | INTENSITY        | TOKENS | CATEGORY | SUMMARY
+─────┼─────────────┼─────┼──────────────────┼────────┼──────────┼─────────────────────
+#1   | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#2   | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#3   | PRUNED      | [~] | [..........] 0.00 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#4   | PRUNED      | [~] | [..........] 0.01 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#5   | PRUNED      | [~] | [..........] 0.00 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+#6   | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#7   | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#8   | PRUNED      | [~] | [..........] 0.00 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#9   | PRUNED      | [~] | [..........] 0.01 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#10  | PRUNED      | [~] | [..........] 0.00 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+#11  | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#12  | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#13  | ACTIVE      | [~] | [######....] 0.60 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#14  | ACTIVE      | [~] | [########..] 0.80 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#15  | ACTIVE      | [~] | [####......] 0.35 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+─────────────────────────────────────────────────────────────────────────────
+Pre-Decay BM25 Ranked Query: "DIFC ترخيص"
+
+── BM25 Ranked Retrieval for "DIFC ترخيص" (4 matches) ──────────────────────────
+RANK | BM25   | STATE       | INTENSITY        | CATEGORY | SUMMARY
+─────┼────────┼─────────────┼──────────────────┼──────────┼─────────────────────
+#1   | 3.84   | ACTIVE      | [########..] 0.80 | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+     └─ Reason: matched: 'difc' (tf=2, idf=0.80), 'ترخيص' (tf=2, idf=1.90)
+#2   | 0.77   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.80)
+#3   | 0.77   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.80)
+#4   | 0.77   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.80)
+─────────────────────────────────────────────────────────────────────────────
+
+
+Step 2: Simulating 7 Days of Executive Operational Time...
+Applying FadeMem Half-Life Decay Formula: I(t') = I_0 * 2^(-dt / tau_1/2)
+Tau_1/2 = 24.0 hours, Consolidation Window = 3 days
+
+[PASS] FadeMem Decay Stepped Forward by 7.0 days (604800 seconds)
+  Tokens before decay: 780
+  Tokens after prune:  69
+  Context Token Reduction: 91% (Target >85%)
+  Consolidated Permanent Rules: 6
+  Cognitive Friction Index: 0.000
+
+
+Step 3: Post-Decay Memory Graph Audit & Ranked Recall:
+── Memory Graph Nodes (15 total) ───────────────────────────────────────────
+ID   | STATE       | VAL | INTENSITY        | TOKENS | CATEGORY | SUMMARY
+─────┼─────────────┼─────┼──────────────────┼────────┼──────────┼─────────────────────
+#1   | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#2   | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#3   | PRUNED      | [~] | [..........] 0.00 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#4   | PRUNED      | [~] | [..........] 0.00 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#5   | PRUNED      | [~] | [..........] 0.00 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+#6   | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#7   | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#8   | PRUNED      | [~] | [..........] 0.00 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#9   | PRUNED      | [~] | [..........] 0.00 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#10  | PRUNED      | [~] | [..........] 0.00 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+#11  | PINNED/RULE | [+] | [##########] 1.00 | 53     | appointment | اجتماع مع رييس هييه الصحه بدبي غد (غدا الساعه 10 صباحا)
+#12  | PINNED/RULE | [+] | [##########] 1.00 | 80     | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+#13  | PRUNED      | [~] | [..........] 0.00 | 47     | calendar | شربت قهوه مع الزملاء اليوم في الكاف
+#14  | PRUNED      | [~] | [..........] 0.01 | 48     | action   | متابعه سداد رسوم ترخيص DIFC يوم الا (الاحد)
+#15  | PRUNED      | [~] | [..........] 0.00 | 32     | chatter  | Routine CI build status check and daily server uptime ping
+─────────────────────────────────────────────────────────────────────────────
+Post-Decay BM25 Ranked Query: "DIFC ترخيص" (Scored after FadeMem decay)
+
+── BM25 Ranked Retrieval for "DIFC ترخيص" (3 matches) ──────────────────────────
+RANK | BM25   | STATE       | INTENSITY        | CATEGORY | SUMMARY
+─────┼────────┼─────────────┼──────────────────┼──────────┼─────────────────────
+#1   | 0.69   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.69)
+#2   | 0.69   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.69)
+#3   | 0.69   | PINNED/RULE | [##########] 1.00 | decision | قرار مجلس الاداره: اعتماد التسجيل ا
+     └─ Reason: matched: 'difc' (tf=1, idf=0.69)
+─────────────────────────────────────────────────────────────────────────────
+
+
+┌────────────────────────── EXECUTIVE COGNITIVE HUD ─────────────────────────┐
+│ Total Ingested Tokens:     780      [Raw conversational context]           │
+│ Active Context Tokens:     69       [Working memory window]               │
+│ Token Savings Efficiency:  91 %      [Target: >85% reduction]           │
+│ Consolidated Rules/Pins:   6        [Permanent knowledge nodes]           │
+│ Cognitive Friction Index:  0.000    [Valence thorn metric]                │
+│ Sovereign Privacy Status:  VERIFIED [Air-Gapped, Zero Cloud Egress]        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+
+Step 4: Personal RAG Retrieval with Note Citations & Grounding Shield...
+Indexing authoritative multi-line executive meeting minutes into SQLite FTS5...
+
+Query 1: "when did I last meet the DHA chair and what did we decide?"
+┌──────────────────── GROUNDED PERSONAL RAG CITATION ───────────────────────┐
+│ Note Title:   DHA Executive Meeting Minutes 2026                          │
+│ Line Range:   Lines 1-5                                                 │
+│ SHA-256:      7f3521c4bbc0c00cd497aba16928c744230947a558c77965bf8ff43b880a6431│
+│ Citation:     DHA Executive Meeting Minutes 2026:L1-L5 [sha256:7f3521c4bbc0c00cd497aba16928c744230947a558c77965bf8ff43b880a6431]│
+│ Confidence:   0.98                                                        │
+│ Status:       VERIFIED (Grounding Shield Confirmed)                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Extracted Grounded Response:
+Meeting Date: 2026-10-15 (15 October 2026)
+Decisions / Outcomes: Formal adoption of statutory AI Security Policy and NABIDH integration roadmap
+Source Note: "DHA Executive Meeting Minutes 2026"
+Passage Citation: DHA Executive Meeting Minutes 2026:L1-L5 [sha256:7f3521c4bbc0c00cd497aba16928c744230947a558c77965bf8ff43b880a6431]
+Grounding Confidence: 0.98 (VERIFIED)
+
+Query 2 (Anti-Hallucination / Non-Invented Date Guarantee):
+Querying unrecorded meeting: "when did I last meet the Minister of Transport?"
+[UNVERIFIED] No authoritative note found in personal memory corpus. Refusing to invent dates or meetings.
+
+==================================================================
+ [DEMO SUCCESS] Nibras Demonstration Completed Successfully!
+ - Ephemeral chatter successfully pruned below I < 0.25 threshold.
+ - Executive decisions & statutory rules consolidated and pinned at 1.0.
+ - Token reduction verified above statutory target (>85%).
+ - Deterministic BM25 ranked retrieval verified with match reasons.
+ - SQLite FTS5 Personal RAG verified with exact citations & SHA-256.
+ - Grounding Shield anti-hallucination verified (Zero invented dates).
+ - 100% Sovereign On-Device Execution (Zero Cloud Data Leakage).
+==================================================================
+
+==================================================================
+ [SUCCESS] All Championship Adapters, Interop, HUD, Taryaq, Qala, Nibras, Bench, Laya, Golden, Traceability & Bridge Tests Passed!
+==================================================================

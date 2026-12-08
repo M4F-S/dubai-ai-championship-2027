@@ -64,9 +64,11 @@ from bridge.openrouter_client import (
 class TestBiDirectionalVoiceEngine(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Configure test audit key
+        # Configure test audit key & isolate synthetic cue-WAV unit tests from real whisper-cli
         cls._orig_audit_key = os.environ.get("TARYAQ_AUDIT_KEY")
+        cls._orig_use_mock_voice = os.environ.get("USE_MOCK_VOICE")
         os.environ["TARYAQ_AUDIT_KEY"] = "test-key-32-bytes-minimum-voice-sprint14"
+        os.environ["USE_MOCK_VOICE"] = "1"
 
         # Start ephemeral test HTTP server on port 8844
         cls.port = 8844
@@ -85,6 +87,10 @@ class TestBiDirectionalVoiceEngine(unittest.TestCase):
             os.environ.pop("TARYAQ_AUDIT_KEY", None)
         else:
             os.environ["TARYAQ_AUDIT_KEY"] = cls._orig_audit_key
+        if getattr(cls, "_orig_use_mock_voice", None) is None:
+            os.environ.pop("USE_MOCK_VOICE", None)
+        else:
+            os.environ["USE_MOCK_VOICE"] = cls._orig_use_mock_voice
         clear_mock_transcripts()
 
     def setUp(self):

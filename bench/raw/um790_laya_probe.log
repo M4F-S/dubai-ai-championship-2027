@@ -1,0 +1,100 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  6.79it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 14.23it/s]Fetching 5 files:  80%|████████  | 4/5 [00:20<00:00, 14.23it/s]Fetching 5 files: 100%|██████████| 5/5 [02:23<00:00, 39.99s/it]Fetching 5 files: 100%|██████████| 5/5 [02:23<00:00, 28.74s/it]
+/home/mo237/laya-env/lib/python3.12/site-packages/laya/router.py:1109: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(repo, **kwargs)
+{
+  "model": "laya-rl-agent",
+  "answers": {
+    "intent": {
+      "type": "choice",
+      "choice": "other",
+      "probabilities": {
+        "refund": 0.1575,
+        "technical_help": 0.0051,
+        "billing_question": 0.0191,
+        "information": 0.0159,
+        "cancellation": 0.0171,
+        "other": 0.7854
+      },
+      "confidence": 0.5988,
+      "answer_confidence": 0.7854,
+      "action": {
+        "act_probability": 1.0
+      }
+    },
+    "is_urgent": {
+      "type": "noul",
+      "noul": 0.038,
+      "confidence": 0.962,
+      "answer_confidence": 0.962,
+      "action": {
+        "act_probability": 1.0
+      }
+    },
+    "frustration": {
+      "type": "score",
+      "score": 0.7119,
+      "legend": {
+        "0": "calm and neutral",
+        "1": "concerned but civil",
+        "2": "clearly annoyed",
+        "3": "very angry or using strong language"
+      },
+      "probabilities": {
+        "0": 0.455,
+        "1": 0.4142,
+        "2": 0.0945,
+        "3": 0.0363
+      },
+      "confidence": 0.2307,
+      "answer_confidence": 0.455,
+      "action": {
+        "act_probability": 1.0
+      }
+    },
+    "refund_requested": {
+      "type": "noul",
+      "noul": 0.0,
+      "confidence": 1.0,
+      "answer_confidence": 1.0,
+      "action": {
+        "act_probability": 1.0
+      }
+    },
+    "churn_risk": {
+      "type": "noul",
+      "noul": 0.0,
+      "confidence": 1.0,
+      "answer_confidence": 1.0,
+      "action": {
+        "act_probability": 1.0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 339,
+    "output_tokens": 0,
+    "state_tokens": 19,
+    "state_tokens_dropped": 0,
+    "truncated": false,
+    "truncated_questions": []
+  },
+  "routing": {
+    "model": "english",
+    "repo": "convaiinnovations/laya",
+    "reason": "English Latin text",
+    "detection": {
+      "script": "latin",
+      "script_profile": {
+        "latin": 1.0
+      },
+      "language": "en",
+      "is_english": true,
+      "language_undecided": false,
+      "diacritic_rate": 0.0,
+      "non_latin_fraction": 0.0,
+      "mixed_segment": null
+    },
+    "workflow": null
+  }
+}

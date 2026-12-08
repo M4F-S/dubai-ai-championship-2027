@@ -1,0 +1,10 @@
+[unconstrained] 10/50 passed=2
+[unconstrained] 20/50 passed=4
+[unconstrained] 30/50 passed=5
+[unconstrained] 40/50 passed=7
+[unconstrained] 50/50 passed=9
+[structured_json_schema] 10/50 passed=10
+[structured_json_schema] 20/50 passed=20
+[structured_json_schema] 30/50 passed=30
+[structured_json_schema] 40/50 passed=40
+[structured_json_schema] 50/50 passed=50
