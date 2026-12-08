@@ -62,7 +62,7 @@
 ---
 
 ### Slide 6: Why Us & Clinical Founder Advantage
-* **The Clinical Pharmacist Edge:** Founded by **Mohamed Fathy, BPharm**—a licensed clinical pharmacist who has personally caught fatal polypharmacy combinations and renal dosing errors in hospital clinical practice.
+* **The Pharmacist & Systems Architect Edge:** Founded by **Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect**, combining clinical pharmacology training with deterministic systems engineering.
 * **The Personal Story:** In clinical practice, Mohamed caught a fatal colchicine-macrolide co-prescription in a stage-4 renal patient that would have resulted in multi-organ failure. Catching it required 15 minutes of manual chart review; Taryaq performs the same check deterministically in under one millisecond.
 * **Dual Engineering & Clinical Mastery:** Combines deep clinical pharmacology expertise with bare-metal ISO C99 systems engineering.
 * **Championship Lineage:** Directly builds upon the winning precedents of past Dubai Chambers winners: *POP by Kwelio* (AED 1M Grand Prize, preventive medication adherence) and *Pharmedic* (healthcare regulatory integration).
@@ -105,7 +105,7 @@
 * **Governance & Investigation Team Structure:**
   1. **Clinical Governance Lead / Medical Director** — Prospective partner healthcare facility lead.
   2. **Pharmacy Operations Lead** — Prospective partner lead clinical pharmacist.
-  3. **Mohamed Fathy, BPharm** — Founder & Lead Clinical AI Architect, Licensed Clinical Pharmacist.
+  3. **Mohamed Fathy, BPharm** — Licensed Pharmacist (Egypt & Germany) & Systems Architect.
 * **Evaluation Target:** 500 outpatient polypharmacy prescriptions and 500 pre-submission eClaimLink electronic billing claims.
 
 ---

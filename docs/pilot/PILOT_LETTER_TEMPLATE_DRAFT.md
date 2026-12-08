@@ -17,7 +17,7 @@
   * MOHAP Establishment ID: **[MOHAP ESTABLISHMENT ID]**  
   * Facility Location: **[FACILITY PHYSICAL ADDRESS, DUBAI, UAE]**  
 * **Technology Developer:** **Taryaq Sovereign Clinical AI Systems**  
-  * Lead Clinical Pharmacist & Founder: **Mohamed Fathy, BPharm** (Licensed Clinical Pharmacist)  
+  * Lead Pharmacist & Founder: **Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect**  
   * Jurisdiction: Dubai Internet City / Dubai Silicon Oasis, Dubai, UAE  
 
 ---
@@ -71,7 +71,7 @@ The purpose of this non-binding Letter of Intent (LOI) is to establish the prosp
 3. FOR TECHNOLOGY DEVELOPER (TARYAQ SOVEREIGN CLINICAL AI SYSTEMS)
    Name:             Mohamed Fathy, BPharm
    Title:            Founder & Lead Clinical AI Architect, Taryaq
-   Qualification:    Licensed Clinical Pharmacist
+   Qualification:    Licensed Pharmacist (Egypt & Germany) & Systems Architect
    Signature Status: [UNSIGNED — PENDING COUNTERSIGNATURE]
    Date:             _______________________
 ========================================================================================

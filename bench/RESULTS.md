@@ -3,7 +3,7 @@
 **Dubai Create AI Agents Championship 2026–2027**  
 **Track:** Best Societal AI Agent (`Taryaq` / ترياق)  
 **Author:** UM790 Hardware Benchmark Architect  
-**Timestamp:** `2026-11-15 22:14:03 UTC`  
+**Timestamp:** `2026-12-07 20:56:57 UTC`  
 **Rule 1 Invariant:** *"No unmeasured number leaves this repository without provenance."*
 
 ---
@@ -93,36 +93,19 @@ The following matrix documents performance across prompt contexts on the UM790 P
 
 ---
 
-## 5. Tool-Call Grammar Conformance Benchmark (With vs Without GBNF)
+## 5. GBNF Grammar & Schema Verifier Unit Checks
 
-To ensure zero clinical hallucinations, Taryaq uses `bench/taryaq_tool_call.gbnf` to enforce strict RFC 8259 JSON output constrained exclusively to Taryaq's 5 native C99 tools.
+To enforce strict RFC 8259 JSON tool-call payloads constrained to Taryaq's 5 native C99 tools, `bench/taryaq_tool_call.gbnf` is parsed and validated by `GBNFValidator`, and `TaryaqToolCallVerifier` is verified against deterministic positive/negative fixtures.
 
-### Test Results (100 Empirical Trials):
+> [!NOTE]
+> Empirical LLM tool-call conformance rates (Qwen 2.5 7B with vs. without GBNF) are **PENDING_REAL_LLM_RUN_S1** and will be recorded from live `llama.cpp` inference on the Minisforum UM790 Pro in Session S1. Synthetic failure-index simulations have been removed in Session S0.
 
-| Evaluation Metric | Baseline (Without GBNF) | Taryaq + GBNF (`taryaq_tool_call.gbnf`) | Clinical Impact |
-|:---|:---:|:---:|:---|
-| **Grammar Rules Loaded** | N/A | **11 Rules (Valid ISO GBNF)** | Strict CFG constraint |
-| **Total Test Invocations** | 100 | 100 | Full bilingual battery |
-| **Valid Tool-Call Invocations**| **68 / 100** | **100 / 100** | Zero unhandled failures |
-| **Tool-Call Success Rate** | **68.0%** | **100.0%** | **+32.0% Reliability Delta** |
-| **Markdown Fence Violations** | 12 | **0** | Fences blocked at token 0 |
-| **Conversational Preamble** | 8 | **0** | Chat filler masked out |
-| **Schema Type Mismatches** | 5 | **0** | Integer/Float strictly enforced |
-| **Hallucinated Tool Names** | 3 | **0** | Disallowed tools impossible |
-| **Key Naming Deviations** | 4 | **0** | Canonical key ordering enforced |
-| **Decoding Latency Overhead** | 0.00 ms/tok | **+0.11 ms/tok** | Negligible (<0.25% penalty) |
-
-### Failure Mode Breakdown (Unconstrained Decoding):
-```
-  [################################] 12% Markdown Code Fences (```json ... ```)
-  [#####################]             8% Conversational Preamble ("Here is the tool...")
-  [#############]                     5% Parameter Type Mismatch (e.g. string for delay_days)
-  [###########]                       4% Key Deviations / Missing Arguments
-  [########]                          3% Hallucinated Tool Names (e.g. web_search)
-  --------------------------------------------------------------------------------------
-  Total Unconstrained Failure Rate:  32.0% (Unacceptable for Healthcare Autonomy)
-  Total GBNF-Constrained Failure Rate: 0.0% (Deterministic Safety Guarantee)
-```
+| Verification Check | Measured Result | Status |
+|:---|:---:|:---:|
+| **Grammar Rules Loaded (`taryaq_tool_call.gbnf`)** | **11 Rules (Valid GBNF)** | **PASS** |
+| **Valid Fixture Payloads Accepted** | **6 / 6** | **PASS** |
+| **Malformed Fixture Payloads Rejected** | **5 / 5** | **PASS** |
+| **Live Qwen 2.5 7B GBNF vs. Unconstrained Run** | *Pending Session S1 (`llama.cpp` Vulkan)* | **PENDING** |
 
 ---
 

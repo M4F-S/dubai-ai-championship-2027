@@ -79,16 +79,39 @@ def find_piper_model(language: str = "ar") -> Optional[str]:
     return None
 
 
-def get_cache_key(text: str, language: str) -> str:
-    """Compute SHA-256 digest key for text and language."""
+def get_tts_engine_status(language: str = "ar") -> Dict[str, Any]:
+    """Inspect whether the real local Piper TTS binary and ONNX model are installed."""
+    norm_lang = "ar" if language.lower().startswith("ar") else "en"
+    bin_path = find_piper_binary()
+    model_path = find_piper_model(norm_lang)
+    piper_ready = bool(bin_path and model_path and os.environ.get("USE_MOCK_VOICE") != "1")
+    return {
+        "engine": "piper" if piper_ready else "unavailable_fallback_tone",
+        "piper_available": piper_ready,
+        "is_real_speech": piper_ready,
+        "binary_path": bin_path,
+        "model_path": model_path,
+        "language": norm_lang,
+        "notice": (
+            "Real local Piper ONNX neural TTS active."
+            if piper_ready
+            else "Piper TTS binary/model not installed on this host; neural speech synthesis unavailable."
+        ),
+    }
+
+
+def get_cache_key(text: str, language: str, engine: Optional[str] = None) -> str:
+    """Compute SHA-256 digest key for text, language, and engine so fallback tones never shadow Piper."""
     normalized_lang = "ar" if language.lower().startswith("ar") else "en"
-    content = f"{normalized_lang}:{text.strip()}".encode("utf-8")
+    if engine is None:
+        engine = "piper" if get_tts_engine_status(normalized_lang)["piper_available"] else "fallback_sine_tone"
+    content = f"{engine}:{normalized_lang}:{text.strip()}".encode("utf-8")
     return hashlib.sha256(content).hexdigest()
 
 
-def get_cached_audio(text: str, language: str = "ar") -> Optional[bytes]:
+def get_cached_audio(text: str, language: str = "ar", engine: Optional[str] = None) -> Optional[bytes]:
     """Retrieve pre-synthesized WAV audio from build/voice_cache/ if present."""
-    key = get_cache_key(text, language)
+    key = get_cache_key(text, language, engine=engine)
     cache_file = os.path.join(VOICE_CACHE_DIR, f"{key}.wav")
     if os.path.exists(cache_file) and os.path.getsize(cache_file) >= 44:
         try:
@@ -101,9 +124,9 @@ def get_cached_audio(text: str, language: str = "ar") -> Optional[bytes]:
     return None
 
 
-def save_cached_audio(text: str, language: str, audio_bytes: bytes) -> str:
+def save_cached_audio(text: str, language: str, audio_bytes: bytes, engine: Optional[str] = None) -> str:
     """Store synthesized WAV audio into build/voice_cache/."""
-    key = get_cache_key(text, language)
+    key = get_cache_key(text, language, engine=engine)
     cache_file = os.path.join(VOICE_CACHE_DIR, f"{key}.wav")
     try:
         with open(cache_file, "wb") as f:
@@ -208,35 +231,45 @@ def synthesize_local_fallback(text: str, language: str = "ar") -> bytes:
     return buf.getvalue()
 
 
-def synthesize_speech(text: str, language: str = "ar") -> bytes:
-    """Synthesize text into clean 22.05 kHz 16-bit Mono RIFF/WAV audio.
+def synthesize_speech_with_metadata(text: str, language: str = "ar") -> Dict[str, Any]:
+    """Synthesize speech and return explicit engine provenance metadata.
 
-    Pipeline:
-    1. Check SHA-256 Voice Cache in build/voice_cache/ (Instant <10ms response).
-    2. Execute piper-tts ONNX binary if available on host.
-    3. Fallback to lightweight local neural acoustic synthesizer if piper is absent.
-    4. Validate 22.05 kHz WAV headers and cache synthesized audio buffer.
-
-    Returns:
-        bytes: Clean 22.05 kHz WAV PCM audio payload.
+    Never masquerades a synthetic sine-wave tone as real Piper neural TTS:
+    - When Piper binary + ONNX model are present: engine="piper", is_real_speech=True.
+    - When Piper is absent: engine="fallback_sine_tone", is_real_speech=False.
     """
     clean_text = (text or "").strip()
     if not clean_text:
         clean_text = "تنبيه النظام السريري" if language.lower().startswith("ar") else "System Alert"
 
     norm_lang = "ar" if language.lower().startswith("ar") else "en"
-
-    # Step 1: Check SHA-256 Voice Cache (<10 ms response)
-    cached = get_cached_audio(clean_text, norm_lang)
-    if cached is not None:
-        return cached
-
-    # Step 2: Attempt piper-tts binary execution
     bin_path = find_piper_binary()
     model_path = find_piper_model(norm_lang)
-    audio_bytes: Optional[bytes] = None
+    piper_ready = bool(bin_path and model_path and os.environ.get("USE_MOCK_VOICE") != "1")
 
-    if bin_path and model_path and os.environ.get("USE_MOCK_VOICE") != "1":
+    # Step 1: Check engine-scoped SHA-256 Voice Cache
+    expected_engine = "piper" if piper_ready else "fallback_sine_tone"
+    cached = get_cached_audio(clean_text, norm_lang, engine=expected_engine)
+    if cached is not None:
+        return {
+            "audio_bytes": cached,
+            "engine": expected_engine,
+            "piper_available": piper_ready,
+            "is_real_speech": piper_ready,
+            "cached": True,
+            "notice": (
+                "Served from Piper TTS cache."
+                if piper_ready
+                else "Piper TTS not installed on this host; audio is a synthetic test tone, not neural speech."
+            ),
+        }
+
+    # Step 2: Attempt real piper-tts binary execution
+    audio_bytes: Optional[bytes] = None
+    engine_used = "fallback_sine_tone"
+    is_real_speech = False
+
+    if piper_ready and bin_path and model_path:
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_out:
             tmp_out_path = tmp_out.name
 
@@ -250,10 +283,11 @@ def synthesize_speech(text: str, language: str = "ar") -> bytes:
             if proc.returncode == 0 and os.path.exists(tmp_out_path) and os.path.getsize(tmp_out_path) >= 44:
                 with open(tmp_out_path, "rb") as f:
                     raw_audio = f.read()
-                # Verify or resample to 22050 Hz if needed
                 try:
                     validate_tts_wav(raw_audio)
                     audio_bytes = raw_audio
+                    engine_used = "piper"
+                    is_real_speech = True
                 except ValueError:
                     audio_bytes = None
         except Exception:
@@ -262,18 +296,36 @@ def synthesize_speech(text: str, language: str = "ar") -> bytes:
             if os.path.exists(tmp_out_path):
                 os.unlink(tmp_out_path)
 
-    # Step 3: Local Neural Acoustic Fallback
+    # Step 3: Synthetic acoustic test-tone fallback (explicitly tagged as non-speech)
     if audio_bytes is None:
         audio_bytes = synthesize_local_fallback(clean_text, norm_lang)
+        engine_used = "fallback_sine_tone"
+        is_real_speech = False
 
-    # Step 4: Validate audio format & store in cache
+    # Step 4: Validate WAV format & store under engine-scoped cache key
     validate_tts_wav(audio_bytes)
-    save_cached_audio(clean_text, norm_lang, audio_bytes)
+    save_cached_audio(clean_text, norm_lang, audio_bytes, engine=engine_used)
 
-    return audio_bytes
+    return {
+        "audio_bytes": audio_bytes,
+        "engine": engine_used,
+        "piper_available": is_real_speech,
+        "is_real_speech": is_real_speech,
+        "cached": False,
+        "notice": (
+            "Synthesized with local Piper ONNX neural TTS."
+            if is_real_speech
+            else "Piper TTS not installed on this host; audio is a synthetic test tone, not neural speech."
+        ),
+    }
 
 
-# Pre-populate cache with high-priority statutory warning phrases
+def synthesize_speech(text: str, language: str = "ar") -> bytes:
+    """Backward-compatible wrapper returning WAV bytes. Use synthesize_speech_with_metadata() for provenance."""
+    return synthesize_speech_with_metadata(text, language=language)["audio_bytes"]
+
+
+# Only pre-populate cache at import time if real Piper TTS is installed
 _PRELOAD_WARNINGS = [
     ("تحذير سريري حاد: تداخل دوائي مميت بين كولشيسين وكلاريثروميسين مع قصور وظائف الكلى", "ar"),
     ("CRITICAL CONTRAINDICATION: Fatal CYP3A4 and P-glycoprotein interaction detected.", "en"),
@@ -281,8 +333,10 @@ _PRELOAD_WARNINGS = [
     ("GOVERNANCE ALERT: Transaction exceeds AED 50,000 threshold. Executive authorization required.", "en")
 ]
 
-for _warn_text, _warn_lang in _PRELOAD_WARNINGS:
-    try:
-        synthesize_speech(_warn_text, _warn_lang)
-    except Exception:
-        pass
+if find_piper_binary() is not None and os.environ.get("USE_MOCK_VOICE") != "1":
+    for _warn_text, _warn_lang in _PRELOAD_WARNINGS:
+        if find_piper_model(_warn_lang):
+            try:
+                synthesize_speech(_warn_text, _warn_lang)
+            except Exception:
+                pass

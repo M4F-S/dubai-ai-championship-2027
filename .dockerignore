@@ -1,0 +1,17 @@
+.git
+.github
+.env
+.env.*
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.dylib
+*.so
+*.log
+*.jsonl
+.DS_Store
+node_modules/
+frontend/
+.venv/
+venv/

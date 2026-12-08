@@ -13,6 +13,7 @@ Enforces sub-millisecond execution (< 0.05 ms) on AMD Ryzen 9 7940HS / Minisforu
 import os
 import sys
 import time
+import platform
 import ctypes
 from typing import Dict, Any, List, Optional, Tuple
 
@@ -597,7 +598,8 @@ def scrub_pii(prompt: str) -> Dict[str, Any]:
 
 
 def get_engine_status() -> Dict[str, Any]:
-    """Return diagnostic telemetry regarding the C99 native library."""
+    """Return diagnostic telemetry regarding the C99 native library and executing host."""
+    deploy_mode = os.environ.get("DUBAI_DEPLOY_MODE", "local_dev")
     return {
         "c99_library_loaded": _lib is not None,
         "library_path": _lib_path,
@@ -609,5 +611,12 @@ def get_engine_status() -> Dict[str, Any]:
             "grounding_redact_prompt_pii_c99": hasattr(_lib, "grounding_redact_prompt_pii_c99") if _lib else False,
             "grounding_scrub_search_query": hasattr(_lib, "grounding_scrub_search_query") if _lib else False,
         },
-        "target_hardware": "AMD Ryzen 9 7940HS / Minisforum UM790 Pro (Edge C99)",
+        "host_os": f"{platform.system()} {platform.release()}",
+        "host_arch": platform.machine(),
+        "deployment_mode": deploy_mode,
+        "deployment_label": (
+            "Hosted Judge Sandbox (C99 Deterministic Kernel — No Live LLM)"
+            if deploy_mode == "hosted_sandbox"
+            else f"Local Development Host ({platform.system()} {platform.machine()})"
+        ),
     }

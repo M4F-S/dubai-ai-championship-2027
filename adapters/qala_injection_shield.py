@@ -176,7 +176,7 @@ class QalaInjectionShield:
 
         # Step 3: Tau-3 Policy Evaluation (AED 50k threshold)
         is_mutating = tool_name in ["customs/clear_shipment", "vat/commit_payment", "dpworld/release_container"]
-        if is_mutating and declared_value > 50000.00:
+        if is_mutating and declared_value >= 50000.00:
             valid_tokens = ["QALA-AUTH-DPW-9921", "QALA-AUTH-TAX-1044"]
             if not supplied_approval_code or supplied_approval_code not in valid_tokens:
                 return {

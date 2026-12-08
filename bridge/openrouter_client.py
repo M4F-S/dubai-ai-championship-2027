@@ -80,6 +80,64 @@ def is_ollama_reachable(base_url: str) -> bool:
 # Single-use clinical override token & synchronization locks
 VALID_OVERRIDE_TOKEN = "TARYAQ-OVERRIDE-8842-CLIN"
 _consumed_override_tokens = set()
+_session_consumed_tokens: Dict[str, set] = {}
+_session_issued_tokens: Dict[str, set] = {}
+_MAX_TRACKED_SESSIONS = 2000
+
+
+def issue_session_override_token(session_id: str, prefix: str = "TARYAQ-OVR") -> str:
+    """Issue a fresh single-use demo override token scoped to a judge/browser session."""
+    import secrets as _secrets
+    sid = (session_id or "").strip() or "default"
+    tok = f"{prefix}-{_secrets.token_hex(3).upper()}"
+    with _override_lock:
+        if len(_session_issued_tokens) >= _MAX_TRACKED_SESSIONS:
+            oldest = next(iter(_session_issued_tokens))
+            _session_issued_tokens.pop(oldest, None)
+            _session_consumed_tokens.pop(oldest, None)
+        _session_issued_tokens.setdefault(sid, set()).add(tok)
+    return tok
+
+
+def validate_and_consume_override_token(
+    token: str,
+    rationale: str = "",
+    session_id: Optional[str] = None,
+    require_rationale: bool = False,
+) -> tuple:
+    """Validate and consume a single-use override token.
+
+    When session_id is provided, consumption is tracked per-session so concurrent
+    sandbox visitors each get single-use replay protection without blocking each other.
+    """
+    tok = (token or "").strip()
+    rat = (rationale or "").strip()
+    sid = (session_id or "").strip() if session_id else None
+
+    with _override_lock:
+        if not tok:
+            return False, "Missing override token", 400
+
+        if sid:
+            consumed_set = _session_consumed_tokens.setdefault(sid, set())
+            valid_tokens = {VALID_OVERRIDE_TOKEN} | _session_issued_tokens.get(sid, set())
+        else:
+            consumed_set = _consumed_override_tokens
+            valid_tokens = {VALID_OVERRIDE_TOKEN}
+
+        if tok in consumed_set:
+            return (
+                False,
+                "Conflict: Override token has already been consumed. Replay rejected under single-use security policy.",
+                409,
+            )
+        if tok not in valid_tokens:
+            return False, "Invalid token. Authorized clinician signature required.", 403
+        if require_rationale and not rat:
+            return False, "Clinical rationale justification cannot be empty.", 400
+
+        consumed_set.add(tok)
+        return True, "Clinician token accepted. Gated safety barrier unblocked for single execution.", 200
 import threading
 _override_lock = threading.Lock()
 _audit_log_lock = threading.Lock()
@@ -1148,7 +1206,8 @@ class OpenRouterAgentEngine:
         user_message: str,
         chat_history: Optional[List[Dict[str, str]]] = None,
         override_token: Optional[str] = None,
-        override_rationale: Optional[str] = None
+        override_rationale: Optional[str] = None,
+        session_id: Optional[str] = None
     ) -> Generator[Dict[str, Any], None, None]:
         """
         Process user message with local C99 protection layer and 7B/8B model loop.
@@ -1161,6 +1220,7 @@ class OpenRouterAgentEngine:
         - {"type": "completed", ...}
         """
         t_start = time.perf_counter_ns()
+        self._current_session_id = session_id
 
         # STEP 1: C99 Zero-Exfiltration PII Scrubber
         scrub_result = scrub_pii(user_message)
@@ -1466,32 +1526,33 @@ class OpenRouterAgentEngine:
         elif tool_name == "human_override":
             token = (args.get("token") or args.get("override_token") or override_token or "").strip()
             rationale = (args.get("rationale") or args.get("clinical_rationale") or override_rationale or "").strip()
+            sid = getattr(self, "_current_session_id", None)
 
-            with _override_lock:
-                if token == VALID_OVERRIDE_TOKEN and token not in _consumed_override_tokens:
-                    _consumed_override_tokens.add(token)
-                    t1 = time.perf_counter_ns()
-                    result = {
-                        "token": token,
-                        "status": "APPROVED",
-                        "override_consumed": True,
-                        "is_blocked": False,
-                        "rationale": rationale,
-                        "message": "Clinician override validated. Safety gate released for single execution.",
-                        "execution_time_ms": round((t1 - t0) / 1_000_000.0, 4)
-                    }
-                    emit_hud_event("approval_required", {"status": "CONSUMED", "token": token})
-                    return result
-                else:
-                    t1 = time.perf_counter_ns()
-                    return {
-                        "token": token,
-                        "status": "REJECTED",
-                        "override_consumed": False,
-                        "is_blocked": True,
-                        "message": "Invalid or already consumed override code.",
-                        "execution_time_ms": round((t1 - t0) / 1_000_000.0, 4)
-                    }
+            ok, msg, _ = validate_and_consume_override_token(
+                token, rationale=rationale, session_id=sid, require_rationale=False
+            )
+            t1 = time.perf_counter_ns()
+            if ok:
+                result = {
+                    "token": token,
+                    "status": "APPROVED",
+                    "override_consumed": True,
+                    "is_blocked": False,
+                    "rationale": rationale,
+                    "message": "Clinician override validated. Safety gate released for single execution.",
+                    "execution_time_ms": round((t1 - t0) / 1_000_000.0, 4)
+                }
+                emit_hud_event("approval_required", {"status": "CONSUMED", "token": token})
+                return result
+            else:
+                return {
+                    "token": token,
+                    "status": "REJECTED",
+                    "override_consumed": False,
+                    "is_blocked": True,
+                    "message": msg,
+                    "execution_time_ms": round((t1 - t0) / 1_000_000.0, 4)
+                }
 
         elif tool_name == "commit_audit":
             action = args.get("action", "BRIDGE_PRESCRIPTION_COMMITTED")

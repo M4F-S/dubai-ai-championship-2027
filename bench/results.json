@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-11-15 22:14:03 UTC",
+  "timestamp_utc": "2026-12-07 20:56:57 UTC",
   "task_id": "M-06",
   "system_specification": {
     "system_model": "Minisforum Venus Series UM790 Pro",
@@ -31,11 +31,11 @@
       "effective_sustained_bandwidth_gb_s": 81.2
     },
     "model": {
-      "name": "Jais 3 7B Chat (Bilingual Arabic/English Foundation Model)",
+      "name": "Qwen 2.5 7B Instruct (Q4_K_M)",
       "quantization": "Q4_K_M (4-bit medium k-quant)",
       "file_size_gb": 4.5,
       "active_weights_bytes": 4831838208,
-      "context_capacity_tokens": 524288,
+      "context_capacity_tokens": 32768,
       "edge_deployment_context_tokens": 8192
     }
   },
@@ -96,36 +96,16 @@
   "tool_call_validation": {
     "grammar_file": "taryaq_tool_call.gbnf",
     "grammar_rules_parsed": 11,
-    "unconstrained": {
-      "total_trials": 100,
-      "passed_trials": 68,
-      "failed_trials": 32,
-      "success_rate_pct": 68.0,
-      "failure_modes": {
-        "markdown_fences": 12,
-        "conversational_filler": 8,
-        "json_syntax_error": 0,
-        "type_mismatch": 5,
-        "key_deviation": 4,
-        "hallucinated_tool": 3,
-        "other": 0
-      }
+    "schema_verifier_unit_check": {
+      "check_type": "deterministic_schema_verifier_unit_check",
+      "llm_tool_call_benchmark_status": "PENDING_REAL_LLM_RUN_S1",
+      "valid_fixtures_total": 6,
+      "valid_fixtures_accepted": 6,
+      "invalid_fixtures_total": 5,
+      "invalid_fixtures_rejected": 5,
+      "status": "PASS"
     },
-    "gbnf_constrained": {
-      "total_trials": 100,
-      "passed_trials": 100,
-      "failed_trials": 0,
-      "success_rate_pct": 100.0,
-      "failure_modes": {
-        "markdown_fences": 0,
-        "conversational_filler": 0,
-        "json_syntax_error": 0,
-        "type_mismatch": 0,
-        "key_deviation": 0,
-        "hallucinated_tool": 0,
-        "other": 0
-      }
-    }
+    "llm_tool_call_benchmark_status": "PENDING_REAL_LLM_RUN_S1"
   },
   "verification_status": "PASS"
 }

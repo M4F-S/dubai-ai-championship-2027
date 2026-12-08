@@ -31,7 +31,6 @@ NIBRAS_RAG_SRC = $(ADAPTERS_DIR)/nibras_rag.c
 TARYAQ_RAG_SRC = $(ADAPTERS_DIR)/taryaq_rag_engine.c
 TARYAQ_ACCEPTANCE_TEST = $(TESTS_DIR)/test_taryaq_acceptance.py
 BENCH_RUNNER = bench/bench_runner.py
-LAYA_TEST = $(TESTS_DIR)/test_laya_triage.py
 PILOT_TEST = tests/test_pilot.py
 TRACEABILITY_TEST = $(TESTS_DIR)/test_submission_traceability.py
 BRIDGE_TEST = $(TESTS_DIR)/test_openrouter_bridge.py
@@ -64,7 +63,7 @@ CASE_MEMORY_TEST_BIN = $(BUILD_DIR)/test_case_memory
 POLICY_RAG_BIN = $(BUILD_DIR)/test_policy_rag
 LIB_ADAPTERS = $(BUILD_DIR)/libdubai_adapters.$(LIB_EXT)
 
-.PHONY: all test test_qala test_nibras test_taryaq test_grounding test_mcp_curl test_interop test_hud test_bench test_laya test_golden eval_golden demo golden_eval test_pilot test_traceability test_bridge test_multi_turn test_rag_runtime test_airlock test_voice test_clinical_scribe test_unified_cockpit test_civic_and_corporate_tools test_gomaa test_phase1 ingest_rag test_rag_ingest taryaq_agent qala_agent nibras_agent timeline-demo clean
+.PHONY: all test test_qala test_nibras test_taryaq test_grounding test_mcp_curl test_interop test_hud test_bench test_golden eval_golden demo golden_eval test_pilot test_traceability test_bridge test_multi_turn test_rag_runtime test_airlock test_voice test_clinical_scribe test_unified_cockpit test_civic_and_corporate_tools test_gomaa test_phase1 ingest_rag test_rag_ingest taryaq_agent qala_agent nibras_agent timeline-demo clean
 
 all: $(QALA_BIN) $(NIBRAS_BIN) $(TARYAQ_BIN) $(GROUNDING_BIN) $(MCP_CURL_BIN) $(INTEROP_BIN) $(TARYAQ_AGENT_BIN) $(QALA_AGENT_BIN) $(NIBRAS_AGENT_BIN) $(NIBRAS_SUITE_BIN) $(CASE_MEMORY_TEST_BIN) $(POLICY_RAG_BIN) $(LIB_ADAPTERS)
 
@@ -120,7 +119,7 @@ nibras_agent: $(NIBRAS_AGENT_BIN)
 timeline-demo: $(TARYAQ_AGENT_BIN)
 	@./$(TARYAQ_AGENT_BIN) --timeline-demo
 
-test: all test_interop test_hud test_bench test_laya test_golden test_pilot test_traceability test_bridge test_multi_turn test_rag_runtime test_airlock test_voice test_clinical_scribe test_unified_cockpit test_civic_and_corporate_tools test_gomaa test_phase1 test_rag_ingest
+test: all test_interop test_hud test_bench test_golden test_pilot test_traceability test_bridge test_multi_turn test_rag_runtime test_airlock test_voice test_clinical_scribe test_unified_cockpit test_civic_and_corporate_tools test_gomaa test_phase1 test_rag_ingest
 	@echo "=================================================================="
 	@echo " RUNNING ALL CHAMPIONSHIP C99 ADAPTER TESTS (-Wall -Wextra -Werror)"
 	@echo "=================================================================="
@@ -256,12 +255,6 @@ test_pilot:
 	@echo " RUNNING CLINICAL PILOT LOI & PROTOCOL VERIFICATION (M-09)"
 	@echo "=================================================================="
 	@python3 $(PILOT_TEST)
-
-test_laya:
-	@echo "=================================================================="
-	@echo " RUNNING LAYA MULTILINGUAL 322M CALIBRATED TRIAGE BATTERY (M-07)"
-	@echo "=================================================================="
-	@python3 $(LAYA_TEST)
 
 test_bench:
 	@echo "=================================================================="

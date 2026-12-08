@@ -61,7 +61,7 @@
 ### Slide 6: Why Us & Unified Platform Lineage
 * **The Unified Platform Lineage:** Nibras is the personal cognitive face of our unified sovereign agent platform, sharing its underlying ISO C99 runtime, Arabic normalizer, and Grounding Shield with Taryaq and Qala.
 * **Proven Championship Heritage:** Direct successor to past Dubai Chambers winner *Brainy* (Most Innovative App, 2nd Edition), elevating personal cognitive assistance to sovereign C-suite leadership.
-* **The Clinical Pharmacist Foundation:** Founded by licensed clinical pharmacist **Mohamed Fathy, BPharm**, ensuring that personal health tracking, medication management, and regimen reconciliation adhere to rigorous medical safety standards.
+* **The Clinical Pharmacy Foundation:** Founded by **Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect**, ensuring that personal health tracking, medication management, and regimen reconciliation adhere to rigorous medical safety standards.
 * **Zero-Drift Architecture:** Replaces brittle Python vector-store wrappers with an autopoietic C99 cognitive engine that operates continuously on local hardware.
 
 ---

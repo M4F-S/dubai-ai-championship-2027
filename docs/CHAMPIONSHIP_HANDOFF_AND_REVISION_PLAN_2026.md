@@ -2,7 +2,7 @@
 
 **Document Reference:** `docs/CHAMPIONSHIP_HANDOFF_AND_REVISION_PLAN_2026.md`  
 **Arena:** Dubai Create AI Agents Championship 2026–2027 (Dubai Future Foundation / DCDE, AED 2.5M+ Prize Pool)  
-**Founder / Lead Systems Architect:** Mohamed Fathy, BPharm (Licensed Clinical Pharmacist & Systems Architect)  
+**Founder / Lead Systems Architect:** Mohamed Fathy, BPharm — Licensed Pharmacist (Egypt & Germany) & Systems Architect  
 **Lead AI Orchestrator:** Antigravity (Google DeepMind Agentic Pair Programmer)  
 **Date:** November 2026  
 **Status:** **AUTHORITATIVE MASTER SPECIFICATION & HANDOFF DOSSIER**

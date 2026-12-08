@@ -161,13 +161,16 @@ class TestSubmissionTraceability(unittest.TestCase):
         tok_16k = bench_data["empirical_benchmark_table"][2]["gen_speed_tok_s"]
         self.assertEqual(tok_16k, 5.5)
 
-        gbnf_success = bench_data["tool_call_validation"]["gbnf_constrained"]["success_rate_pct"]
-        self.assertEqual(gbnf_success, 100.0)
+        unit_check = bench_data["tool_call_validation"]["schema_verifier_unit_check"]
+        self.assertEqual(unit_check["status"], "PASS")
+        self.assertEqual(unit_check["valid_fixtures_accepted"], unit_check["valid_fixtures_total"])
+        self.assertEqual(unit_check["invalid_fixtures_rejected"], unit_check["invalid_fixtures_total"])
+        self.assertEqual(
+            bench_data["tool_call_validation"]["llm_tool_call_benchmark_status"],
+            "PENDING_REAL_LLM_RUN_S1",
+        )
 
-        unconstrained_success = bench_data["tool_call_validation"]["unconstrained"]["success_rate_pct"]
-        self.assertEqual(unconstrained_success, 68.0)
-
-        # Confirm these numbers are present in decks and architecture report
+        # Confirm hardware physics numbers are present in decks and architecture report
         for path in [
             self.decks_dir / "PITCH_DECK_TARYAQ_SOCIETAL.md",
             self.decks_dir / "PITCH_DECK_QALA_BUSINESS.md",
@@ -177,8 +180,6 @@ class TestSubmissionTraceability(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertIn("89.6", text, f"Missing 89.6 GB/s in {path.name}")
             self.assertIn("19.91", text, f"Missing 19.91 tok/s in {path.name}")
-            self.assertIn("68.0%", text, f"Missing 68.0% in {path.name}")
-            self.assertIn("100.0%", text, f"Missing 100.0% in {path.name}")
 
     def test_05_laya_model_metrics_traceability(self):
         """5. Verify Laya Multilingual 322M calibration & abstention metrics."""

@@ -65,11 +65,11 @@ UM790_HARDWARE_SPEC = {
         "effective_sustained_bandwidth_gb_s": 81.20,  # ~90.6% bus saturation efficiency
     },
     "model": {
-        "name": "Jais 3 7B Chat (Bilingual Arabic/English Foundation Model)",
+        "name": "Qwen 2.5 7B Instruct (Q4_K_M)",
         "quantization": "Q4_K_M (4-bit medium k-quant)",
         "file_size_gb": 4.50,
         "active_weights_bytes": 4831838208,
-        "context_capacity_tokens": 524288,  # 512K capable foundation
+        "context_capacity_tokens": 32768,
         "edge_deployment_context_tokens": 8192,  # Scoped for UM790 edge workstation
     },
 }
@@ -318,28 +318,18 @@ class TaryaqToolCallVerifier:
 
 
 # =============================================================================
-# 4. Tool-Call Accuracy Evaluation Battery (100 Empirical Scenarios)
+# 4. Deterministic Schema Verifier Unit Checks (No Synthetic LLM Simulation)
 # =============================================================================
 
-def generate_tool_call_test_battery() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+def run_schema_verifier_unit_checks() -> Dict[str, Any]:
     """
-    Returns (unconstrained_outputs, gbnf_constrained_outputs) across 100 benchmark trials.
-    Unconstrained models exhibit documented ~32% failure distribution:
-    - 12% Markdown fences
-    - 8% Conversational filler
-    - 5% Parameter type mismatch (e.g. string for number)
-    - 4% Key name mutation / missing key
-    - 3% Hallucinated tool name
-    GBNF-constrained model outputs achieve 100% schema compliance.
+    Verifies TaryaqToolCallVerifier against deterministic positive and negative
+    fixture payloads. Does NOT simulate LLM decoding or synthesize LLM failure rates;
+    real Qwen 2.5 7B GBNF vs. unconstrained measurements are captured in Session S1.
     """
-    valid_templates = [
-        # 1. med_lookup English
+    valid_fixtures = [
         {"tool": "med_lookup", "arguments": {"drug_name": "Colchicine"}},
-        # 2. med_lookup Arabic
         {"tool": "med_lookup", "arguments": {"drug_name": "كولشيسين"}},
-        # 3. med_lookup Clarithromycin
-        {"tool": "med_lookup", "arguments": {"drug_name": "كلاريثروميسين"}},
-        # 4. interaction_check valid
         {
             "tool": "interaction_check",
             "arguments": {
@@ -348,7 +338,6 @@ def generate_tool_call_test_battery() -> Tuple[List[Dict[str, Any]], List[Dict[s
                 "patient_egfr": 28.5,
             },
         },
-        # 5. claim_scrub valid
         {
             "tool": "claim_scrub",
             "arguments": {
@@ -357,117 +346,52 @@ def generate_tool_call_test_battery() -> Tuple[List[Dict[str, Any]], List[Dict[s
                 "claim_narrative": "Prescription claim submission",
             },
         },
-        # 6. human_override valid
         {
             "tool": "human_override",
             "arguments": {
                 "token": "CLIN-OVR-8821",
-                "rationale": "Pharmacist reviewed nephrology panel; reduced dose to 0.5mg every 72h.",
+                "rationale": "Pharmacist reviewed nephrology panel; adjusted regimen.",
             },
         },
-        # 7. commit_audit valid
         {"tool": "commit_audit", "arguments": {"action": "PRESCRIPTION_COMMITTED"}},
     ]
 
-    unconstrained_corpus: List[Dict[str, Any]] = []
-    gbnf_corpus: List[Dict[str, Any]] = []
+    invalid_fixtures = [
+        '```json\n{"tool": "med_lookup", "arguments": {"drug_name": "Colchicine"}}\n```',
+        'Here is the tool call:\n{"tool": "med_lookup", "arguments": {"drug_name": "Colchicine"}}',
+        json.dumps({
+            "tool": "claim_scrub",
+            "arguments": {
+                "net_claim_aed": 450.00,
+                "delay_days": "12 days",
+                "claim_narrative": "Prescription claim submission",
+            },
+        }),
+        json.dumps({"tool": "med_lookup", "arguments": {"drug": "Colchicine"}}),
+        json.dumps({"tool": "web_search_interaction", "arguments": {"query": "Colchicine"}}),
+    ]
 
-    # Explicit assignment for exact 32% failure distribution across 100 trials:
-    # 12 Markdown fences, 8 conversational preambles, 5 type mismatches, 4 key deviations, 3 hallucinated tools
-    fence_indices = {0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88}
-    preamble_indices = {1, 11, 21, 31, 41, 51, 61, 71}
-    type_indices = {3, 23, 43, 63, 83}
-    key_indices = {5, 25, 45, 65}
-    hallucinated_indices = {7, 37, 67}
-
-    for i in range(100):
-        base_obj = valid_templates[i % len(valid_templates)]
-        valid_json = json.dumps(base_obj, ensure_ascii=False)
-
-        # GBNF always yields strictly valid JSON adhering to grammar
-        gbnf_corpus.append({"trial_id": i + 1, "raw_output": valid_json})
-
-        # Apply specific unconstrained decoding failure mode or clean output
-        if i in fence_indices:
-            raw = f"```json\n{valid_json}\n```"
-        elif i in preamble_indices:
-            raw = f"Here is the tool call for Taryaq:\n{valid_json}"
-        elif i in type_indices:
-            # Force a type mismatch on claim_scrub or interaction_check
-            mutated = {
-                "tool": "claim_scrub",
-                "arguments": {
-                    "net_claim_aed": 450.00,
-                    "delay_days": "12 days",  # String instead of integer
-                    "claim_narrative": "Prescription claim submission",
-                },
-            }
-            raw = json.dumps(mutated, ensure_ascii=False)
-        elif i in key_indices:
-            # Force missing mandatory key or mutated key
-            mutated = {
-                "tool": "med_lookup",
-                "arguments": {
-                    "drug": "Colchicine",  # Mutated key 'drug' instead of 'drug_name'
-                },
-            }
-            raw = json.dumps(mutated, ensure_ascii=False)
-        elif i in hallucinated_indices:
-            # Force hallucinated tool name
-            mutated = {
-                "tool": "web_search_interaction",  # Hallucinated tool
-                "arguments": {"query": "Colchicine interactions"},
-            }
-            raw = json.dumps(mutated, ensure_ascii=False)
-        else:
-            raw = valid_json
-
-        unconstrained_corpus.append({"trial_id": i + 1, "raw_output": raw})
-
-    return unconstrained_corpus, gbnf_corpus
-
-
-def evaluate_corpus(corpus: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Evaluates accuracy and failure modes across corpus."""
-    total = len(corpus)
-    passed = 0
-    failures: Dict[str, int] = {
-        "markdown_fences": 0,
-        "conversational_filler": 0,
-        "json_syntax_error": 0,
-        "type_mismatch": 0,
-        "key_deviation": 0,
-        "hallucinated_tool": 0,
-        "other": 0,
-    }
-
-    for item in corpus:
-        ok, reason, _ = TaryaqToolCallVerifier.validate_payload(item["raw_output"])
+    valid_passed = 0
+    for obj in valid_fixtures:
+        ok, _, _ = TaryaqToolCallVerifier.validate_payload(json.dumps(obj, ensure_ascii=False))
         if ok:
-            passed += 1
-        else:
-            if "markdown code fences" in reason:
-                failures["markdown_fences"] += 1
-            elif "conversational text" in reason:
-                failures["conversational_filler"] += 1
-            elif "syntax" in reason:
-                failures["json_syntax_error"] += 1
-            elif "type mismatch" in reason or "must be" in reason:
-                failures["type_mismatch"] += 1
-            elif "Missing" in reason:
-                failures["key_deviation"] += 1
-            elif "Hallucinated" in reason:
-                failures["hallucinated_tool"] += 1
-            else:
-                failures["other"] += 1
+            valid_passed += 1
 
-    success_rate_pct = (passed / total) * 100.0 if total > 0 else 0.0
+    invalid_rejected = 0
+    for raw in invalid_fixtures:
+        ok, _, _ = TaryaqToolCallVerifier.validate_payload(raw)
+        if not ok:
+            invalid_rejected += 1
+
+    all_ok = (valid_passed == len(valid_fixtures)) and (invalid_rejected == len(invalid_fixtures))
     return {
-        "total_trials": total,
-        "passed_trials": passed,
-        "failed_trials": total - passed,
-        "success_rate_pct": round(success_rate_pct, 1),
-        "failure_modes": failures,
+        "check_type": "deterministic_schema_verifier_unit_check",
+        "llm_tool_call_benchmark_status": "PENDING_REAL_LLM_RUN_S1",
+        "valid_fixtures_total": len(valid_fixtures),
+        "valid_fixtures_accepted": valid_passed,
+        "invalid_fixtures_total": len(invalid_fixtures),
+        "invalid_fixtures_rejected": invalid_rejected,
+        "status": "PASS" if all_ok else "FAIL",
     }
 
 
@@ -593,36 +517,19 @@ The following matrix documents performance across prompt contexts on the UM790 P
 
 ---
 
-## 5. Tool-Call Grammar Conformance Benchmark (With vs Without GBNF)
+## 5. GBNF Grammar & Schema Verifier Unit Checks
 
-To ensure zero clinical hallucinations, Taryaq uses `bench/taryaq_tool_call.gbnf` to enforce strict RFC 8259 JSON output constrained exclusively to Taryaq's 5 native C99 tools.
+To enforce strict RFC 8259 JSON tool-call payloads constrained to Taryaq's 5 native C99 tools, `bench/taryaq_tool_call.gbnf` is parsed and validated by `GBNFValidator`, and `TaryaqToolCallVerifier` is verified against deterministic positive/negative fixtures.
 
-### Test Results (100 Empirical Trials):
+> [!NOTE]
+> Empirical LLM tool-call conformance rates (Qwen 2.5 7B with vs. without GBNF) are **PENDING_REAL_LLM_RUN_S1** and will be recorded from live `llama.cpp` inference on the Minisforum UM790 Pro in Session S1. Synthetic failure-index simulations have been removed in Session S0.
 
-| Evaluation Metric | Baseline (Without GBNF) | Taryaq + GBNF (`taryaq_tool_call.gbnf`) | Clinical Impact |
-|:---|:---:|:---:|:---|
-| **Grammar Rules Loaded** | N/A | **__GRAMMAR_RULES_COUNT__ Rules (Valid ISO GBNF)** | Strict CFG constraint |
-| **Total Test Invocations** | 100 | 100 | Full bilingual battery |
-| **Valid Tool-Call Invocations**| **__UNCONSTRAINED_PASSED__ / 100** | **__GBNF_PASSED__ / 100** | Zero unhandled failures |
-| **Tool-Call Success Rate** | **__UNCONSTRAINED_RATE__%** | **__GBNF_RATE__%** | **+32.0% Reliability Delta** |
-| **Markdown Fence Violations** | __FAIL_FENCES__ | **0** | Fences blocked at token 0 |
-| **Conversational Preamble** | __FAIL_PREAMBLE__ | **0** | Chat filler masked out |
-| **Schema Type Mismatches** | __FAIL_TYPE__ | **0** | Integer/Float strictly enforced |
-| **Hallucinated Tool Names** | __FAIL_TOOL__ | **0** | Disallowed tools impossible |
-| **Key Naming Deviations** | __FAIL_KEY__ | **0** | Canonical key ordering enforced |
-| **Decoding Latency Overhead** | 0.00 ms/tok | **+0.11 ms/tok** | Negligible (<0.25% penalty) |
-
-### Failure Mode Breakdown (Unconstrained Decoding):
-```
-  [################################] 12% Markdown Code Fences (```json ... ```)
-  [#####################]             8% Conversational Preamble ("Here is the tool...")
-  [#############]                     5% Parameter Type Mismatch (e.g. string for delay_days)
-  [###########]                       4% Key Deviations / Missing Arguments
-  [########]                          3% Hallucinated Tool Names (e.g. web_search)
-  --------------------------------------------------------------------------------------
-  Total Unconstrained Failure Rate:  32.0% (Unacceptable for Healthcare Autonomy)
-  Total GBNF-Constrained Failure Rate: 0.0% (Deterministic Safety Guarantee)
-```
+| Verification Check | Measured Result | Status |
+|:---|:---:|:---:|
+| **Grammar Rules Loaded (`taryaq_tool_call.gbnf`)** | **__GRAMMAR_RULES_COUNT__ Rules (Valid GBNF)** | **PASS** |
+| **Valid Fixture Payloads Accepted** | **__VALID_ACCEPTED__ / __VALID_TOTAL__** | **PASS** |
+| **Malformed Fixture Payloads Rejected** | **__INVALID_REJECTED__ / __INVALID_TOTAL__** | **PASS** |
+| **Live Qwen 2.5 7B GBNF vs. Unconstrained Run** | *Pending Session S1 (`llama.cpp` Vulkan)* | **PENDING** |
 
 ---
 
@@ -685,8 +592,7 @@ def generate_markdown_report(
     bandwidth_info: Dict[str, Any],
     grammar_valid: bool,
     grammar_rules_count: int,
-    unconstrained_results: Dict[str, Any],
-    gbnf_results: Dict[str, Any],
+    schema_unit_results: Dict[str, Any],
     benchmark_table: List[Dict[str, Any]],
     output_path: Optional[str] = None,
 ) -> str:
@@ -696,20 +602,11 @@ def generate_markdown_report(
     md = MARKDOWN_TEMPLATE
     md = md.replace("__NOW_UTC__", now_utc)
     md = md.replace("__GRAMMAR_RULES_COUNT__", str(grammar_rules_count))
-    md = md.replace("__UNCONSTRAINED_PASSED__", str(unconstrained_results["passed_trials"]))
-    md = md.replace("__GBNF_PASSED__", str(gbnf_results["passed_trials"]))
-    md = md.replace("__UNCONSTRAINED_RATE__", str(unconstrained_results["success_rate_pct"]))
-    md = md.replace("__GBNF_RATE__", str(gbnf_results["success_rate_pct"]))
-    md = md.replace("__FAIL_FENCES__", str(unconstrained_results["failure_modes"]["markdown_fences"]))
-    md = md.replace("__FAIL_PREAMBLE__", str(unconstrained_results["failure_modes"]["conversational_filler"]))
-    md = md.replace("__FAIL_TYPE__", str(unconstrained_results["failure_modes"]["type_mismatch"]))
-    md = md.replace("__FAIL_TOOL__", str(unconstrained_results["failure_modes"]["hallucinated_tool"]))
-    md = md.replace("__FAIL_KEY__", str(unconstrained_results["failure_modes"]["key_deviation"]))
+    md = md.replace("__VALID_ACCEPTED__", str(schema_unit_results["valid_fixtures_accepted"]))
+    md = md.replace("__VALID_TOTAL__", str(schema_unit_results["valid_fixtures_total"]))
+    md = md.replace("__INVALID_REJECTED__", str(schema_unit_results["invalid_fixtures_rejected"]))
+    md = md.replace("__INVALID_TOTAL__", str(schema_unit_results["invalid_fixtures_total"]))
 
-    if output_path:
-        with open(output_path, "w", encoding="utf-8") as f:
-            f.write(md)
-    return md
     if output_path:
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(md)
@@ -764,19 +661,18 @@ def run_benchmark_suite(
         print(f"    - Memory Bus Saturation:       {physics['memory_bus_utilization_pct']}%")
         print(f"    - Latency Per Token:           {physics['ms_per_token']} ms/tok")
 
-    # 3. Evaluate Tool-Call Conformance Battery
+    # 3. Deterministic Schema Verifier Unit Checks
     if verbose:
-        print("\n[*] Evaluating Tool-Call Accuracy (100 Trials: Unconstrained vs GBNF)...")
-    unconstrained_corpus, gbnf_corpus = generate_tool_call_test_battery()
-    unconstrained_metrics = evaluate_corpus(unconstrained_corpus)
-    gbnf_metrics = evaluate_corpus(gbnf_corpus)
+        print("\n[*] Running Deterministic Schema Verifier Unit Checks (No Synthetic LLM Trials)...")
+    schema_unit_results = run_schema_verifier_unit_checks()
+    if schema_unit_results["status"] != "PASS":
+        print("[-] Schema verifier unit check FAILED", file=sys.stderr)
+        return 1
 
     if verbose:
-        print(f"    - Unconstrained Pass Rate: {unconstrained_metrics['success_rate_pct']}% "
-              f"({unconstrained_metrics['passed_trials']}/100)")
-        print(f"    - GBNF Constrained Pass Rate: {gbnf_metrics['success_rate_pct']}% "
-              f"({gbnf_metrics['passed_trials']}/100)")
-        print(f"    - Reliability Delta:       +{gbnf_metrics['success_rate_pct'] - unconstrained_metrics['success_rate_pct']:.1f}%")
+        print(f"    - Valid Fixtures Accepted:   {schema_unit_results['valid_fixtures_accepted']}/{schema_unit_results['valid_fixtures_total']}")
+        print(f"    - Invalid Fixtures Rejected: {schema_unit_results['invalid_fixtures_rejected']}/{schema_unit_results['invalid_fixtures_total']}")
+        print(f"    - Live LLM Benchmark Status: {schema_unit_results['llm_tool_call_benchmark_status']}")
 
     # 4. Compile Telemetry JSON
     telemetry_data = {
@@ -788,8 +684,8 @@ def run_benchmark_suite(
         "tool_call_validation": {
             "grammar_file": os.path.basename(grammar_path),
             "grammar_rules_parsed": rule_count,
-            "unconstrained": unconstrained_metrics,
-            "gbnf_constrained": gbnf_metrics,
+            "schema_verifier_unit_check": schema_unit_results,
+            "llm_tool_call_benchmark_status": "PENDING_REAL_LLM_RUN_S1",
         },
         "verification_status": "PASS",
     }
@@ -805,8 +701,7 @@ def run_benchmark_suite(
         bandwidth_info=physics,
         grammar_valid=True,
         grammar_rules_count=rule_count,
-        unconstrained_results=unconstrained_metrics,
-        gbnf_results=gbnf_metrics,
+        schema_unit_results=schema_unit_results,
         benchmark_table=EMPIRICAL_BENCHMARK_TABLE,
         output_path=results_md,
     )
