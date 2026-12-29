@@ -19,6 +19,11 @@
 - [ ] **`TODO-0.6` · Issue Colleague Handoff Packages & Tailscale Single-Machine Share**
   - Share `agentsvps` (`100.122.195.39`) via Tailscale to Colleague 1 & 2 emails; grant GitHub repo-scoped access (`qala-agent` / `nibras-agent` with `main` branch protection); verify both colleagues can SSH and run tests.
 
+- [ ] **`TODO-0.7` · (S2, by 31 Dec) Contract `v1.1` + Quote-Then-Compute Kit**: `scripts/contract_conformance.sh <port>` plus a reference QTC verifier and test vectors that the colleagues reuse (`02_ARCHITECTURE_AND_CONTRACT.md` §5).
+- [ ] **`TODO-0.8` · (S2, 29–30 Dec) Vulkan iGPU on + `Qwen 2.5 7B` vs `Qwen3-8B` Head-to-Head** (`ADR-006`): raw logs to `bench/raw/`, decision recorded as ADR-006a.
+- [ ] **`TODO-0.9` · (S2) Archive Contradictory Docs and Fix the Air-Gap Leak**: move `CHAMPIONSHIP_SUBMISSION_DOSSIER_2026.md`, `architecture_summary_report.md`, `CANONICAL_MASTER_SPECIFICATION_2026.md`, `bench/RESULTS.md` and `benchmarks/GOLDEN_EVAL_REPORT.md` to `docs/archive/` (wrong 64 GB / Jais / Laya claims); remove the Google Fonts link from `bridge/cockpit.html`; set one DHA SN 03/2019 rule across all files.
+- [ ] **`TODO-0.10` · (S2) Fix the Mac Daily Drive Backup**: launchd job fails with `Operation not permitted` (macOS privacy block on Desktop). The last good backup was 8 Dec. Grant Full Disk Access to `/bin/bash` (or move the script outside Desktop) and verify the heartbeat file on Drive.
+
 ---
 
 ## Phase 1: Track 1 — `Taryaq` Medical Agent Deep Build (`/Desktop/taryaq-agent`)

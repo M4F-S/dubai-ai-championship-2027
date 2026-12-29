@@ -1,18 +1,27 @@
-# 03 — Master Championship Roadmap (Dec 2026 – May 2027)
+# 03 — Master Championship Roadmap (Re-baselined 27 Dec 2026)
 
-**Target:** Win **Best Societal AI Agent (`Taryaq`)**, **Best Business AI Agent (`Qala`)**, and **Best Personal AI Agent (`Nibras`)** + **Dubai AI Agent of the Year**.  
-**Final Submission Deadline:** **31 January 2027** (Prototype + Pitch Deck + 2.5-Min Demo Video per track).
+**Target:** Win **Best Societal AI Agent (`Taryaq`)**, **Best Business AI Agent (`Qala`)** and **Best Personal AI Agent (`Nibras`)**, plus **Dubai AI Agent of the Year**.
+**Final Submission Deadline:** **31 January 2027.** Each track needs a prototype, a pitch deck and a 2.5-minute demo video. **Our internal submit date is 29 January.**
+**Governing decisions:** `ADR-004` … `ADR-009` in [`ADR_RATIFIED_DECISIONS_2026.md`](ADR_RATIFIED_DECISIONS_2026.md).
+**Why re-baselined:** The original Phase 0–2 dates (8–31 Dec) slipped. Qala has had no code commits since 1 Nov and Nibras none since 8 Nov. The old calendar lives in git history (`git log -p docs/03_ROADMAP.md`).
 
 ---
 
-## Weekly Milestone Calendar
+## Sprint Calendar and Gates
 
-| Phase / Dates | Focus | Exit Gate |
-| :--- | :--- | :--- |
-| **Phase 0 (8–10 Dec 2026)** | Merge PR #23 (`S1`), reorganize all 4 repos into `docs/01..04`, activate daily `rclone` backups (Mac + Mini-PC), enable Radeon 780M Vulkan (`OLLAMA_IGPU_ENABLE=1`), isolate `qala_dev` & `nibras_dev` on UM790 Pro, hand off Business & Personal repos | All 4 repos clean; daily Drive backups verified; colleagues SSH-tested safely |
-| **Phase 1 (11–24 Dec 2026)** | **Taryaq Medical Deep Build (You):** SQLite → C99/WASM codegen (140+ drugs, 54 classes), fix dialysis/eGFR rules, CKD-EPI & Child-Pugh, KDIGO/ADA/ACC/DHA RAG + Airlock promotion, honest SOAP + Ranked DDx + NABIDH FHIR R4 + eClaimLink, Patient Companion & JSON daemon | Taryaq CLI/daemon passes 100% contract tests + 0% false negatives on clinical safety checks |
-| **Phase 2 (11–31 Dec 2026, parallel)** | **Colleague Tracks (Monitored & Reviewed by You):** Colleague 1 completes `qala-agent` (6-dept DAG, Jan 2027 `PINT-AE` e-invoice pre-validator, Mirsal II exemptions, Nafis, HMAC ledger); Colleague 2 completes `nibras-agent` (6 civic engines + Art. 14 90-day notice gate + RDC pack, real AES-256-GCM Vault, Temporal FadeMem & 3-factor CFI) | Both repos pass Linux CI, Hermes adversarial review, and Contract `v1.0` |
-| **Phase 3 (1–14 Jan 2027)** | **Unified Bridge, Next.js Static Export PWA & Custom Domain:** Wire `Dubai/bridge` to all 3 agent daemons + structured `Qwen 2.5 7B`; build Next.js `output: 'export'` PWA (`iOS/Android/Web/Desktop`) + `dubai_safety_core.wasm` + real browser WAV STT + Piper TTS; launch dedicated track URLs (`taryaq.`, `qala.`, `nibras.<domain>`) tunneled to UM790 Pro with VPS failover | All 3 portals live over HTTPS, responsive on mobile, running real local LLM + C99/Rust |
-| **Phase 4 (15–28 Jan 2027)** | **Air-Gap Hardware Certification & Submission Package:** Physical Ethernet/Wi-Fi cable-pull full run on UM790 Pro, 100-case held-out pharmacist eval, final Hermes audit, 3 separate pitch decks (including Phase-2 Physical AI Gadget roadmap), and 3 live 2.5-min demo videos | Reproducible `bench/raw/` evidence + 3 complete submission packages |
-| **Submission (29–31 Jan 2027)** | Buffer, dry-run checks, and final portal submission for all 3 categories | Submitted ahead of deadline |
-| **Accelerator & Finals (Feb–May 2027)** | Semi-Finals (Mar 2027) → Grand Final in Dubai (First week of May 2027) → Phase-2 **Physical AI Hardware Pod** (Taryaq Clinical Desk Pod / Qala Hardware Signing Key / Nibras Executive Cube) + Dubai clinic/SME pilots | Stage-ready physical appliance & licensed Dubai entity |
+| Sprint | Dates | Everyone delivers | Gate (Lead verifies with commands, not claims) |
+| :--- | :--- | :--- | :--- |
+| **A — Unblock & P0** | 28 Dec – 3 Jan | GitHub access working; ADR-008 P0 fixes merged with tests; Lead publishes the Contract `v1.1` + QTC kit and runs the Qwen head-to-head | **G1 (Sat 3 Jan):** every P0 has a failing-then-passing test on `main`; `cargo test` green in all 3 repos |
+| **B — Daemons & QTC** | 4 – 10 Jan | `<agent> serve` on its port with `/v1/health`, `/v1/capabilities`, `/v1/execute`; QTC enforced; `qtc_conformance` passes | **G2 (Sat 10 Jan):** `scripts/contract_conformance.sh 8091/8092/8093` exits 0 on the UM790 Pro |
+| **C — Signature features** | 11 – 18 Jan | ADR-008 signature features, each behind a daemon tool with tests and citations | **G3 (Sun 18 Jan): FEATURE FREEZE.** Each feature demoable through `curl` against its daemon |
+| **D — Integration & evidence** | 19 – 24 Jan | `Dubai` thin bridge wired to all 3 daemons; Python duplicates deleted; Next.js PWA; domain + tunnel live; per-track eval sets run with raw logs | **G4 (Sat 24 Jan): CODE FREEZE.** All 3 subdomains live over HTTPS; eval numbers recorded in `NUMBER_TRACEABILITY_MATRIX.md` |
+| **E — Certify & submit** | 25 – 29 Jan | Cable-pull air-gap run on the UM790 Pro; 3 decks; 3 videos; final adversarial review | **Submit all 3 applications by Thu 29 Jan.** 30–31 Jan is buffer only |
+
+## Critical Path (what breaks everything if it slips)
+1. **Lead's QTC + daemon kit (31 Dec).** Both colleagues build on it in Sprint B.
+2. **Qwen head-to-head (29–30 Dec).** Fixes the model, prompts and latency budget for every demo.
+3. **Daemons on ports (G2).** Without them the bridge, the PWA and the domain can't integrate.
+4. **Domain decision (by 31 Dec)** so DNS and TLS are proven well before G4.
+
+## Accelerator & Finals (Feb – May 2027)
+Semi-finals (Feb/Mar 2027), then the Grand Final in Dubai (first week of May 2027), then the Phase-2 physical AI hardware pods and Dubai clinic/SME pilots. **Not in scope before 29 Jan.**
